@@ -689,3 +689,159 @@ document.addEventListener('DOMContentLoaded', () => {
   setMarquee();
 });
 
+
+/* === V284: BOPPER'S CHOICE WEEKLY POLL + STAMPED DRAWER === */
+(function initBoppersChoicePoll() {
+  const card = document.getElementById('vote');
+  const grid = document.getElementById('mcd-poll-options');
+  const statusEl = document.getElementById('mcd-poll-status');
+  const cutoffEl = document.getElementById('mcd-poll-cutoff');
+  const cutoffMobEl = document.getElementById('mcd-poll-cutoff-mob');
+  const ctaEl = document.getElementById('mcd-poll-cta');
+  const toggleBtn = document.getElementById('mcd-poll-toggle');
+  if (!card || !grid || !statusEl) return;
+
+  const API_URL = '/api/poll';
+  let pollState = {
+    pollId: 'ape-tape-04',
+    closed: false,
+    options: [],
+    winnerIds: [],
+  };
+  let lastPickedId = '';
+
+  function updateCta() {
+    if (!ctaEl) return;
+    if (card.classList.contains('is-open')) {
+      ctaEl.textContent = 'CLOSE';
+    } else if (pollState.closed) {
+      ctaEl.textContent = 'RESULTS';
+    } else if (lastPickedId) {
+      ctaEl.textContent = 'LOCKED IN';
+    } else {
+      ctaEl.textContent = 'VOTE NOW!';
+    }
+  }
+
+  function setOpen(open) {
+    card.classList.toggle('is-open', open);
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    updateCta();
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      setOpen(!card.classList.contains('is-open'));
+    });
+  }
+
+  function checkHash() {
+    if (window.location.hash === '#vote') {
+      setOpen(true);
+    }
+  }
+  checkHash();
+  window.addEventListener('hashchange', checkHash);
+
+  function voteKey(id) {
+    return 'mcd_poll_vote_' + (id || 'default');
+  }
+
+  function getSavedVote(id) {
+    try { return localStorage.getItem(voteKey(id)) || ''; } catch (e) { return ''; }
+  }
+
+  function saveVote(id, optId) {
+    try { localStorage.setItem(voteKey(id), optId); } catch (e) {}
+  }
+
+  function renderOptions(state, pickedId, reveal) {
+    lastPickedId = pickedId || '';
+    const cutoffText = state.closed ? 'VOTING CLOSED' : (state.cutoffLabel || 'CUTOFF: SAT 18:00 EET');
+    if (cutoffEl) cutoffEl.textContent = cutoffText;
+    if (cutoffMobEl) cutoffMobEl.textContent = cutoffText;
+    updateCta();
+
+    card.classList.toggle('is-closed', !!state.closed);
+    grid.classList.toggle('is-revealed', !!reveal);
+
+    const pctMap = {};
+    (state.options || []).forEach((o) => { pctMap[o.id] = o.pct; });
+    const winners = new Set(state.winnerIds || []);
+
+    grid.querySelectorAll('.mcd-poll-opt').forEach((btn) => {
+      const optId = btn.getAttribute('data-opt');
+      const pct = typeof pctMap[optId] === 'number' ? pctMap[optId] : 0;
+      const bar = btn.querySelector('.mcd-poll-bar');
+      const pctEl = btn.querySelector('.mcd-poll-pct');
+
+      const isPicked = !!pickedId && pickedId === optId;
+      const isWinner = !!state.closed && winners.has(optId);
+
+      btn.disabled = !!(reveal || state.closed);
+      btn.classList.remove('is-voting');
+      btn.classList.toggle('is-picked', isPicked);
+      btn.classList.toggle('is-winner', isWinner);
+
+      if (bar) bar.style.width = reveal ? (pct + '%') : '0%';
+      if (pctEl) pctEl.textContent = reveal ? (pct + '%') : '';
+    });
+
+    if (state.closed) {
+      statusEl.innerHTML = 'WINNER LOCKED ✦ <br class="mcd-mob-br">APE TAPE DROPS MONDAY';
+    } else if (pickedId) {
+      statusEl.innerHTML = 'GOT IT, BOPPER ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+    } else if (reveal) {
+      statusEl.innerHTML = 'ALREADY VOTED FROM THIS CONNECTION ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+    } else {
+      statusEl.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+    }
+  }
+
+  async function loadPoll() {
+    try {
+      const res = await fetch(API_URL, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      pollState = data;
+      const saved = getSavedVote(data.pollId);
+      const reveal = !!(saved || data.closed);
+      renderOptions(data, saved, reveal);
+    } catch (e) {
+      const saved = getSavedVote(pollState.pollId);
+      if (saved) renderOptions(pollState, saved, true);
+    }
+  }
+
+  grid.addEventListener('click', async (ev) => {
+    const btn = ev.target.closest('.mcd-poll-opt');
+    if (!btn || btn.disabled || pollState.closed) return;
+    const optId = btn.getAttribute('data-opt');
+    if (!optId) return;
+
+    btn.classList.add('is-voting');
+    grid.querySelectorAll('.mcd-poll-opt').forEach((b) => { b.disabled = true; });
+    statusEl.textContent = 'LOCKING IN YOUR PICK...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ optionId: optId }),
+      });
+      const data = await res.json();
+      pollState = data;
+      if (!data.closed && !data.alreadyVoted) {
+        saveVote(data.pollId, optId);
+      }
+      const picked = data.votedOption || getSavedVote(data.pollId);
+      renderOptions(data, picked, true);
+    } catch (e) {
+      btn.classList.remove('is-voting');
+      grid.querySelectorAll('.mcd-poll-opt').forEach((b) => { b.disabled = false; });
+      statusEl.textContent = 'SIGNAL HICCUP — TAP AGAIN TO VOTE.';
+    }
+  });
+
+  loadPoll();
+})();

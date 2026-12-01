@@ -1,4 +1,4 @@
-<!-- MAD CATS DEN — v270 -->
+<!-- MAD CATS DEN — v288 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +8,7 @@
 <meta name="description" content="Rockabilly Radio + Zine — broadcasting from a basement. Real gone R&amp;R, low ceiling, high volume, no paywall, just tape hiss.">
 <meta name="theme-color" content="#10120F">
 
-<link rel="stylesheet" href="./style.css?v=v270-play-load">
+<link rel="stylesheet" href="./style.css?v=v288-poll">
 
 <!-- V248 1200 CAP: capped at 1200, centred, black sides — header flush with hero & cards on widescreen. -->
 <style>
@@ -196,11 +196,88 @@
   <div class="mcd-hero-titles">
     <div class="mcd-hero-kicker"><span class="mcd-kicker-line1">BROADCASTING FROM A BASEMENT</span><span class="mcd-kicker-sep"> • </span><span class="mcd-kicker-line2">LOW CEILING • HIGH VOLUME</span></div>
     <h1 class="mcd-hero-h1" style="margin:0; padding:0; font:inherit; line-height:inherit;"><span class="mad-line" style="user-select: none; -webkit-user-select: none;">MAD CATS</span> <span class="den-line" style="user-select: none; -webkit-user-select: none;">DEN</span><span style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">, Rockabilly Radio 24/7, Athens GR</span></h1>
+    <!-- BOPPER'S CHOICE WEEKLY POLL BANNER -->
+    <section id="vote" class="mcd-poll-wall" aria-labelledby="mcd-poll-heading">
+      <button type="button" id="mcd-poll-toggle" class="mcd-pw-bar" aria-expanded="false" aria-controls="mcd-poll-drawer">
+        <span class="mcd-pw-bar-left">
+          <span class="mcd-pw-bar-45" aria-hidden="true"><svg class="mcd-45-svg mcd-45-svg--bar" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#11110f" stroke="#E6DEC2" stroke-width="1.2"/><circle cx="16" cy="16" r="12.4" fill="none" stroke="rgba(240,240,218,0.22)" stroke-width="0.7"/><circle cx="16" cy="16" r="10" fill="none" stroke="rgba(240,240,218,0.18)" stroke-width="0.7"/><path d="M 7.5 10.5 A 10.5 10.5 0 0 1 13.5 5.8" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><path d="M 24.5 21.5 A 10.5 10.5 0 0 1 18.5 26.2" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><circle class="mcd-45-label" cx="16" cy="16" r="7.2" fill="#CC2D30"/><path d="M 12.2 12.6 A 5 5 0 0 1 19.8 12.6" fill="none" stroke="#0d0d0d" stroke-width="1" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="#0d0d0d"/><circle cx="16" cy="16" r="1.1" fill="#E6DEC2" opacity="0.35"/></svg></span>
+          <span class="mcd-pw-bar-titles">
+            <span id="mcd-poll-heading" class="mcd-pw-brand">BOPPER'S <span>CHOICE</span></span>
+            <span class="mcd-pw-bar-sep" aria-hidden="true">✦</span>
+            <span class="mcd-pw-kicker">YOU PICK NEXT MONDAY'S APE TAPE</span>
+          </span>
+        </span>
+        <span class="mcd-pw-bar-right">
+          <span id="mcd-poll-cutoff" class="mcd-pw-cutoff">CUTOFF: SAT 18:00 EET</span>
+          <span id="mcd-poll-cta" class="mcd-pw-cta">VOTE NOW!</span>
+        </span>
+      </button>
+
+      <div id="mcd-poll-drawer" class="mcd-pw-drawer">
+        <div class="mcd-pw-drawer-meta">
+          <span class="mcd-pw-drawer-kicker">YOU PICK NEXT MONDAY'S APE TAPE ✦</span>
+          <span id="mcd-poll-cutoff-mob" class="mcd-pw-drawer-cutoff">CUTOFF: SAT 18:00 EET</span>
+        </div>
+
+        <div id="mcd-poll-options" class="mcd-pw-options" role="group" aria-label="Next Monday's Ape Tape theme options">
+          <button type="button" class="mcd-poll-opt" data-opt="gasoline-grease">
+            <span class="mcd-pw-row">
+              <span class="mcd-pw-45" aria-hidden="true"><svg class="mcd-45-svg" viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#11110f" stroke="#E6DEC2" stroke-width="1.2"/><circle cx="16" cy="16" r="12.4" fill="none" stroke="rgba(240,240,218,0.22)" stroke-width="0.7"/><circle cx="16" cy="16" r="10" fill="none" stroke="rgba(240,240,218,0.18)" stroke-width="0.7"/><path d="M 7.5 10.5 A 10.5 10.5 0 0 1 13.5 5.8" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><path d="M 24.5 21.5 A 10.5 10.5 0 0 1 18.5 26.2" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><circle class="mcd-45-label" cx="16" cy="16" r="7.2" fill="#E6DEC2"/><path d="M 12.2 12.6 A 5 5 0 0 1 19.8 12.6" fill="none" stroke="#0d0d0d" stroke-width="1" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="#0d0d0d"/><circle cx="16" cy="16" r="1.1" fill="#E6DEC2" opacity="0.35"/></svg></span>
+              <span class="mcd-pw-num">1.</span>
+              <span class="mcd-poll-text"><span class="mcd-poll-label">GASOLINE &amp; GREASE</span><span class="mcd-poll-sub">RAW 50S ROCKABILLY &amp; R&amp;R</span></span>
+            </span>
+            <span class="mcd-pw-meter" aria-hidden="true">
+              <span class="mcd-pw-track"><span class="mcd-poll-bar"></span></span>
+              <span class="mcd-poll-pct"></span>
+            </span>
+          </button>
+
+          <button type="button" class="mcd-poll-opt" data-opt="drapes-creepers">
+            <span class="mcd-pw-row">
+              <span class="mcd-pw-45" aria-hidden="true"><svg class="mcd-45-svg" viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#11110f" stroke="#E6DEC2" stroke-width="1.2"/><circle cx="16" cy="16" r="12.4" fill="none" stroke="rgba(240,240,218,0.22)" stroke-width="0.7"/><circle cx="16" cy="16" r="10" fill="none" stroke="rgba(240,240,218,0.18)" stroke-width="0.7"/><path d="M 7.5 10.5 A 10.5 10.5 0 0 1 13.5 5.8" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><path d="M 24.5 21.5 A 10.5 10.5 0 0 1 18.5 26.2" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><circle class="mcd-45-label" cx="16" cy="16" r="7.2" fill="#E6DEC2"/><path d="M 12.2 12.6 A 5 5 0 0 1 19.8 12.6" fill="none" stroke="#0d0d0d" stroke-width="1" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="#0d0d0d"/><circle cx="16" cy="16" r="1.1" fill="#E6DEC2" opacity="0.35"/></svg></span>
+              <span class="mcd-pw-num">2.</span>
+              <span class="mcd-poll-text"><span class="mcd-poll-label">DRAPES &amp; CREEPERS</span><span class="mcd-poll-sub">TEDDY BOY ROCK &amp; ROLL</span></span>
+            </span>
+            <span class="mcd-pw-meter" aria-hidden="true">
+              <span class="mcd-pw-track"><span class="mcd-poll-bar"></span></span>
+              <span class="mcd-poll-pct"></span>
+            </span>
+          </button>
+
+          <button type="button" class="mcd-poll-opt" data-opt="salt-reverb">
+            <span class="mcd-pw-row">
+              <span class="mcd-pw-45" aria-hidden="true"><svg class="mcd-45-svg" viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#11110f" stroke="#E6DEC2" stroke-width="1.2"/><circle cx="16" cy="16" r="12.4" fill="none" stroke="rgba(240,240,218,0.22)" stroke-width="0.7"/><circle cx="16" cy="16" r="10" fill="none" stroke="rgba(240,240,218,0.18)" stroke-width="0.7"/><path d="M 7.5 10.5 A 10.5 10.5 0 0 1 13.5 5.8" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><path d="M 24.5 21.5 A 10.5 10.5 0 0 1 18.5 26.2" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><circle class="mcd-45-label" cx="16" cy="16" r="7.2" fill="#E6DEC2"/><path d="M 12.2 12.6 A 5 5 0 0 1 19.8 12.6" fill="none" stroke="#0d0d0d" stroke-width="1" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="#0d0d0d"/><circle cx="16" cy="16" r="1.1" fill="#E6DEC2" opacity="0.35"/></svg></span>
+              <span class="mcd-pw-num">3.</span>
+              <span class="mcd-poll-text"><span class="mcd-poll-label">SALT &amp; REVERB</span><span class="mcd-poll-sub">WILD SURF &amp; INSTROS</span></span>
+            </span>
+            <span class="mcd-pw-meter" aria-hidden="true">
+              <span class="mcd-pw-track"><span class="mcd-poll-bar"></span></span>
+              <span class="mcd-poll-pct"></span>
+            </span>
+          </button>
+
+          <button type="button" class="mcd-poll-opt" data-opt="quiffs-howls">
+            <span class="mcd-pw-row">
+              <span class="mcd-pw-45" aria-hidden="true"><svg class="mcd-45-svg" viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#11110f" stroke="#E6DEC2" stroke-width="1.2"/><circle cx="16" cy="16" r="12.4" fill="none" stroke="rgba(240,240,218,0.22)" stroke-width="0.7"/><circle cx="16" cy="16" r="10" fill="none" stroke="rgba(240,240,218,0.18)" stroke-width="0.7"/><path d="M 7.5 10.5 A 10.5 10.5 0 0 1 13.5 5.8" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><path d="M 24.5 21.5 A 10.5 10.5 0 0 1 18.5 26.2" fill="none" stroke="rgba(240,240,218,0.58)" stroke-width="1.5" stroke-linecap="round"/><circle class="mcd-45-label" cx="16" cy="16" r="7.2" fill="#E6DEC2"/><path d="M 12.2 12.6 A 5 5 0 0 1 19.8 12.6" fill="none" stroke="#0d0d0d" stroke-width="1" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="#0d0d0d"/><circle cx="16" cy="16" r="1.1" fill="#E6DEC2" opacity="0.35"/></svg></span>
+              <span class="mcd-pw-num">4.</span>
+              <span class="mcd-poll-text"><span class="mcd-poll-label">QUIFFS &amp; HOWLS</span><span class="mcd-poll-sub">NEO-ROCKABILLY • PSYCHOBILLY</span></span>
+            </span>
+            <span class="mcd-pw-meter" aria-hidden="true">
+              <span class="mcd-pw-track"><span class="mcd-poll-bar"></span></span>
+              <span class="mcd-poll-pct"></span>
+            </span>
+          </button>
+        </div>
+
+        <div id="mcd-poll-status" class="mcd-pw-status" aria-live="polite">TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON</div>
+      </div>
+    </section>
   </div>
 </section>
 
 <div id="mcd-main">
   
+
   <div class="mcd-two-col">
     <!-- GIG CARD (Edit CURRENT_GIG at the top of script.js to swap shows in 10 seconds) -->
     <div class="mcd-card mcd-card--gig" style="transform:rotate(-0.4deg);">
@@ -270,7 +347,7 @@
           <div class="mcd-mini"><div><div class="mcd-mini-title">GIG GUIDE</div><div class="mcd-mini-desc">All-nighters, live bands, parties &amp; festivals across GR.</div></div><div class="mcd-mini-soon mcd-tape-red">LIVE</div></div>
           <div class="mcd-mini"><div><div class="mcd-mini-title">CRATE</div><div class="mcd-mini-desc">Past articles, gigs, mixtapes &amp; radio shows — dig in</div></div><div class="mcd-mini-soon mcd-tape-red">ARCHIVE</div></div>
           <div class="mcd-mini"><div><div class="mcd-mini-title">THE DEN GEAR</div><div class="mcd-mini-desc">Patches, tees, caps &amp; ink — the mad cats stash</div></div><div class="mcd-mini-soon mcd-tape-blk">GEAR</div></div>
-          <div class="mcd-mini"><div><div class="mcd-mini-title">BOPPER'S CHOICE</div><div class="mcd-mini-desc">3 themes, Friday cutoff — you call Monday's show</div></div><div class="mcd-mini-soon mcd-tape-blk">VOTE</div></div>
+          <a class="mcd-mini mcd-mini--link" href="#vote"><div><div class="mcd-mini-title">BOPPER'S CHOICE</div><div class="mcd-mini-desc">4 themes, Saturday cutoff — live now</div></div><div class="mcd-mini-soon mcd-tape-blk">VOTE</div></a>
           <div class="mcd-mini"><div><div class="mcd-mini-title">SHOUT WALL</div><div class="mcd-mini-desc">Requests, chat &amp; howls — hideout for the original rock and roll animals</div></div><div class="mcd-mini-soon mcd-tape-red">HOWL</div></div>
         </div>
         
@@ -356,7 +433,7 @@
 </div>
 
 <script src="https://widget.mixcloud.com/media/js/widgetApi.js"></script>
-<script src="./script.js?v=v270-play-load" defer></script>
+<script src="./script.js?v=v288-poll" defer></script>
 
 </body>
 </html>

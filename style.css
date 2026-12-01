@@ -1,4 +1,4 @@
-/* MAD CATS DEN — Consolidated & De-bloated Stylesheet (V270) */
+/* MAD CATS DEN — Consolidated & De-bloated Stylesheet (V288) */
 
 /* === FONTS === */
 @font-face {
@@ -875,4 +875,773 @@ a:focus-visible, button:focus-visible {
   color: var(--mint) !important;
   text-shadow: 0 0 4px rgba(155,219,193,0.9), 0 0 10px rgba(155,219,193,0.75), 0 0 18px rgba(155,219,193,0.45);
   animation: mcdNeonStrike 0.65s steps(1, end) 1 both;
+}
+
+/* === V278: BOPPER'S CHOICE — COLLAPSIBLE BASEMENT DRAWER (DESKTOP + MOBILE) === */
+@keyframes mcd-spin-45 {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Subtle desktop hero trim so the folded bar sits 100% cleanly above the fold */
+@media (min-width: 1041px) {
+  #mcd-hero {
+    min-height: 385px !important;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+  }
+  .mcd-hero-mascot-wrap {
+    width: 380px !important;
+    height: 380px !important;
+  }
+  #mcd-main {
+    padding-top: 6px !important;
+  }
+}
+
+#vote.mcd-poll-wall {
+  scroll-margin-top: 84px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 3px solid var(--black);
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #11110f;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(240, 240, 218, 0.06) 0%, rgba(5, 5, 5, 0.88) 82%),
+    radial-gradient(circle at 22% 78%, rgba(204, 45, 48, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 78% 22%, rgba(155, 219, 193, 0.08) 0%, transparent 40%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.22) 0px,
+      rgba(0, 0, 0, 0.22) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.92), 0 0 0 2px var(--brick);
+}
+
+/* Always-visible Top Bar (clickable to expand/collapse) */
+.mcd-pw-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 18px;
+  background: transparent;
+  border: 0;
+  color: var(--cream);
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+.mcd-pw-bar:hover {
+  background: rgba(240, 240, 218, 0.05);
+}
+.mcd-pw-bar:hover .mcd-45-svg--bar {
+  animation-duration: 1.2s;
+}
+.mcd-pw-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.mcd-pw-bar-45 {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mcd-45-svg--bar {
+  width: 28px;
+  height: 28px;
+  display: block;
+  animation: mcd-spin-45 3.6s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+.mcd-pw-bar-titles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.mcd-pw-brand {
+  font-family: 'Alfa Slab One', cursive;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--black);
+  white-space: nowrap;
+}
+.mcd-pw-brand span {
+  color: var(--brick);
+}
+.mcd-pw-bar-sep {
+  color: var(--mint);
+  font-size: 12px;
+  line-height: 1;
+}
+.mcd-pw-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mint);
+  line-height: 1.2;
+}
+.mcd-pw-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.mcd-pw-cutoff {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(240, 240, 218, 0.84);
+  white-space: nowrap;
+}
+.mcd-pw-cta {
+  font-family: 'Alfa Slab One', cursive;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--brick);
+  text-shadow: 2px 2px 0 var(--black);
+  white-space: nowrap;
+}
+#vote.is-closed .mcd-pw-cta {
+  color: var(--mint);
+}
+
+/* Collapsible Drawer */
+.mcd-pw-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 2px dashed rgba(204, 45, 48, 0.65);
+  padding: 12px 14px 10px;
+}
+#vote.is-open .mcd-pw-drawer {
+  display: flex;
+}
+
+/* Mobile-only sub-meta inside drawer (hidden on desktop since top bar shows it) */
+.mcd-pw-drawer-meta {
+  display: none;
+}
+
+/* 4 Options Grid */
+.mcd-pw-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+.mcd-pw-options .mcd-poll-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  border-right: 1.5px dashed rgba(204, 45, 48, 0.42);
+  padding: 6px 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--cream);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+.mcd-pw-options .mcd-poll-opt:last-child {
+  border-right: 0;
+}
+.mcd-pw-options .mcd-poll-opt:hover:not(:disabled) {
+  background: rgba(240, 240, 218, 0.06);
+  transform: translateY(-1px);
+}
+.mcd-pw-options .mcd-poll-opt:hover:not(:disabled) .mcd-poll-label {
+  color: #ffffff;
+}
+.mcd-pw-options .mcd-poll-opt:disabled {
+  cursor: default;
+}
+
+.mcd-pw-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Spinning 45 RPM Vinyl Disc (33px) */
+.mcd-pw-45 {
+  flex: 0 0 33px;
+  width: 33px;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+.mcd-45-svg {
+  display: block;
+  width: 33px;
+  height: 33px;
+  animation: mcd-spin-45 3.6s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+.mcd-45-label {
+  transition: fill 0.18s ease;
+}
+.mcd-pw-options .mcd-poll-opt:hover:not(:disabled) .mcd-pw-45 {
+  filter: drop-shadow(0 0 6px rgba(155, 219, 193, 0.7));
+}
+.mcd-pw-options .mcd-poll-opt:hover:not(:disabled) .mcd-45-svg {
+  animation-duration: 1.15s;
+}
+.mcd-pw-options .mcd-poll-opt:hover:not(:disabled) .mcd-45-label {
+  fill: var(--mint);
+}
+.mcd-poll-opt.is-picked .mcd-pw-45,
+.mcd-poll-opt.is-winner .mcd-pw-45 {
+  filter: drop-shadow(0 0 7px rgba(204, 45, 48, 0.9));
+}
+.mcd-poll-opt.is-picked .mcd-45-svg,
+.mcd-poll-opt.is-winner .mcd-45-svg {
+  animation-duration: 1.35s;
+}
+.mcd-poll-opt.is-picked .mcd-45-label,
+.mcd-poll-opt.is-winner .mcd-45-label {
+  fill: var(--brick);
+}
+.mcd-pw-options.is-revealed .mcd-poll-opt:not(.is-picked):not(.is-winner) .mcd-45-svg {
+  animation-play-state: paused;
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mcd-45-svg,
+  .mcd-45-svg--bar {
+    animation: none !important;
+  }
+}
+
+.mcd-pw-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--brick);
+  text-shadow: 1px 1px 0 var(--black);
+}
+.mcd-pw-options .mcd-poll-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.9);
+}
+.mcd-poll-opt.is-picked .mcd-poll-label,
+.mcd-poll-opt.is-winner .mcd-poll-label {
+  color: var(--mint);
+}
+
+/* Sleek Live Meter */
+.mcd-pw-meter {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding-left: 42px;
+}
+.mcd-pw-options.is-revealed .mcd-pw-meter {
+  display: flex;
+}
+.mcd-pw-track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  background: rgba(240, 240, 218, 0.14);
+  border: 1px solid rgba(240, 240, 218, 0.3);
+  overflow: hidden;
+}
+.mcd-pw-track .mcd-poll-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--mint);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mcd-poll-opt.is-picked .mcd-poll-bar,
+.mcd-poll-opt.is-winner .mcd-poll-bar {
+  background: var(--brick);
+}
+.mcd-pw-meter .mcd-poll-pct {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--cream);
+  min-width: 30px;
+  text-align: right;
+}
+.mcd-poll-opt.is-picked .mcd-poll-pct,
+.mcd-poll-opt.is-winner .mcd-poll-pct {
+  color: var(--mint);
+}
+
+.mcd-pw-status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--mint);
+  text-align: center;
+  padding-top: 2px;
+}
+
+a.mcd-mini--link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+a.mcd-mini--link:hover {
+  transform: translate(1px, 1px);
+}
+
+/* Tablet */
+@media (max-width: 1020px) {
+  .mcd-pw-bar {
+    padding: 10px 14px;
+  }
+  .mcd-pw-kicker,
+  .mcd-pw-bar-sep,
+  .mcd-pw-cutoff {
+    display: none;
+  }
+  .mcd-pw-drawer-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0 4px 6px;
+    border-bottom: 1.5px dashed rgba(204, 45, 48, 0.35);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .mcd-pw-drawer-kicker {
+    color: var(--mint);
+  }
+  .mcd-pw-drawer-cutoff {
+    color: var(--cream);
+  }
+  .mcd-pw-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .mcd-pw-options .mcd-poll-opt {
+    border-right: 0;
+    border: 1.5px dashed rgba(204, 45, 48, 0.38);
+    padding: 8px 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .mcd-pw-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .mcd-pw-bar-45,
+  .mcd-45-svg--bar {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+  }
+  .mcd-pw-brand {
+    font-size: 15px;
+  }
+  .mcd-pw-bar-right {
+    gap: 8px;
+  }
+  .mcd-pw-cta {
+    font-size: 13.5px;
+  }
+  .mcd-pw-drawer {
+    padding: 10px 12px 10px;
+    gap: 8px;
+  }
+  .mcd-pw-drawer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 10px;
+  }
+  .mcd-pw-options {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .mcd-pw-options .mcd-poll-label {
+    font-size: 16.5px;
+  }
+  .mcd-pw-options .mcd-poll-label br {
+    display: none;
+  }
+}
+
+/* === V281: POLL NESTED DIRECTLY UNDER "DEN" INSIDE .mcd-hero-titles === */
+@media (min-width: 1041px) {
+  #mcd-hero {
+    min-height: 440px !important;
+    height: auto !important;
+    margin-top: 12px !important;
+    margin-bottom: 14px !important;
+    align-items: center !important;
+  }
+  .mcd-hero-mascot-wrap {
+    width: 410px !important;
+    height: 410px !important;
+  }
+  .mcd-hero-titles {
+    max-width: 560px !important;
+    width: 100% !important;
+  }
+}
+
+/* Compact fit inside .mcd-hero-titles on desktop & tablet */
+.mcd-hero-titles #vote.mcd-poll-wall {
+  width: 100% !important;
+  margin-top: 14px !important;
+  text-align: left;
+}
+.mcd-hero-titles .mcd-pw-bar {
+  padding: 9px 14px !important;
+  gap: 10px !important;
+}
+.mcd-hero-titles .mcd-pw-kicker,
+.mcd-hero-titles .mcd-pw-bar-sep,
+.mcd-hero-titles .mcd-pw-cutoff {
+  display: none !important;
+}
+.mcd-hero-titles .mcd-pw-drawer-meta {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 0 4px 6px;
+  border-bottom: 1.5px dashed rgba(204, 45, 48, 0.35);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.mcd-hero-titles .mcd-pw-drawer-kicker {
+  color: var(--mint);
+}
+.mcd-hero-titles .mcd-pw-drawer-cutoff {
+  color: var(--cream);
+}
+.mcd-hero-titles .mcd-pw-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+.mcd-hero-titles .mcd-pw-options .mcd-poll-opt {
+  border-right: 0 !important;
+  border: 1.5px dashed rgba(204, 45, 48, 0.38) !important;
+  padding: 8px 10px !important;
+}
+
+@media (max-width: 560px) {
+  .mcd-hero-titles #vote.mcd-poll-wall {
+    margin-top: 16px !important;
+  }
+  .mcd-hero-titles .mcd-pw-drawer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    font-size: 10px;
+  }
+  .mcd-hero-titles .mcd-pw-options {
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
+  }
+}
+
+/* === V282: WORN DOUBLE-LINE BORDER + DEN RULES AIR + 56px MOBILE TAPS + INSTANT FEEDBACK === */
+@media (min-width: 1041px) {
+  #mcd-hero {
+    padding-bottom: 12px !important;
+  }
+  .mcd-hero-mascot-wrap .mcd-tape--bottom {
+    bottom: -3px !important;
+  }
+}
+
+/* Worn fanzine double-line brick-red border + subtle photocopier misregistration shadow */
+#vote.mcd-poll-wall {
+  border: 2px solid var(--brick) !important;
+  border-radius: 3px !important;
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.92),
+    3px 3px 0 rgba(204, 45, 48, 0.35) !important;
+}
+#vote.mcd-poll-wall::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(204, 45, 48, 0.45);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Instant tactile feedback on tap / while vote is locking in */
+.mcd-pw-bar,
+.mcd-pw-options .mcd-poll-opt {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(204, 45, 48, 0.22);
+}
+.mcd-pw-options .mcd-poll-opt:active:not(:disabled),
+.mcd-pw-options .mcd-poll-opt.is-voting {
+  background: rgba(204, 45, 48, 0.16) !important;
+  transform: scale(0.988);
+}
+.mcd-poll-opt.is-voting .mcd-pw-45 {
+  filter: drop-shadow(0 0 7px rgba(204, 45, 48, 0.9));
+}
+.mcd-poll-opt.is-voting .mcd-45-svg {
+  animation-duration: 0.75s !important;
+}
+.mcd-poll-opt.is-voting .mcd-45-label {
+  fill: var(--brick) !important;
+}
+
+/* Finger-size 56px tap targets on mobile */
+@media (max-width: 560px) {
+  .mcd-pw-bar {
+    min-height: 52px;
+  }
+  .mcd-hero-titles .mcd-pw-options .mcd-poll-opt {
+    min-height: 56px !important;
+    padding: 11px 12px !important;
+  }
+}
+
+/* === V283: WARM CREAM POLL TEXT + MINT CTA + RED +/- CIRCLE + MATCHING CAT CIRCLE BORDER === */
+#vote.mcd-poll-wall {
+  --poll-cream: #E6DEC2;
+}
+#vote.mcd-poll-wall .mcd-pw-bar,
+#vote.mcd-poll-wall .mcd-pw-brand,
+#vote.mcd-poll-wall .mcd-pw-cutoff,
+#vote.mcd-poll-wall .mcd-pw-drawer-cutoff,
+#vote.mcd-poll-wall .mcd-pw-options .mcd-poll-opt,
+#vote.mcd-poll-wall .mcd-pw-options .mcd-poll-label,
+#vote.mcd-poll-wall .mcd-pw-meter .mcd-poll-pct {
+  color: var(--poll-cream) !important;
+}
+#vote.mcd-poll-wall .mcd-pw-options .mcd-poll-opt:hover:not(:disabled) .mcd-poll-label {
+  color: var(--cream) !important;
+}
+#vote.mcd-poll-wall .mcd-poll-opt.is-picked .mcd-poll-label,
+#vote.mcd-poll-wall .mcd-poll-opt.is-winner .mcd-poll-label,
+#vote.mcd-poll-wall .mcd-poll-opt.is-picked .mcd-poll-pct,
+#vote.mcd-poll-wall .mcd-poll-opt.is-winner .mcd-poll-pct {
+  color: var(--mint) !important;
+}
+
+/* VOTE NOW! in mint */
+#vote.mcd-poll-wall .mcd-pw-cta {
+  color: var(--mint) !important;
+}
+
+/* Matching worn double-line brick-red border on the cat hero circle */
+.mcd-hero-cat {
+  border: 3px solid var(--brick) !important;
+  box-shadow: 4px 4px 0 rgba(204, 45, 48, 0.35), inset 0 0 22px rgba(0, 0, 0, 0.55) !important;
+}
+.mcd-hero-cat::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed rgba(204, 45, 48, 0.55);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* === V284: STAMPED TICKET CTA (NO ICON) + JUKEBOX TITLE STRIPS & MONO SUB-LABELS === */
+#vote.mcd-poll-wall .mcd-pw-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px 4px;
+  font-size: 13px !important;
+  letter-spacing: 0.06em;
+  color: var(--mint) !important;
+  background: rgba(155, 219, 193, 0.08);
+  border: 1.5px solid var(--mint);
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 var(--black);
+  text-shadow: 1px 1px 0 var(--black);
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.mcd-pw-bar:hover .mcd-pw-cta {
+  background: rgba(155, 219, 193, 0.16);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--black);
+}
+#vote.is-open .mcd-pw-cta {
+  color: var(--poll-cream, #E6DEC2) !important;
+  border-color: rgba(230, 222, 194, 0.65);
+  background: rgba(230, 222, 194, 0.08);
+}
+
+/* Jukebox title + mono genre sub-label */
+.mcd-poll-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+#vote.mcd-poll-wall .mcd-pw-options .mcd-poll-label {
+  font-size: 17.5px;
+  line-height: 1.05;
+}
+.mcd-poll-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: rgba(230, 222, 194, 0.72);
+  text-transform: uppercase;
+}
+.mcd-poll-opt.is-picked .mcd-poll-sub,
+.mcd-poll-opt.is-winner .mcd-poll-sub {
+  color: rgba(155, 219, 193, 0.85);
+}
+
+@media (max-width: 560px) {
+  #vote.mcd-poll-wall .mcd-pw-cta {
+    font-size: 12px !important;
+    padding: 4px 9px 3px;
+  }
+  .mcd-poll-sub {
+    font-size: 9px;
+  }
+}
+
+/* === V285: MOBILE POLISH — FIX STRAY MINT FOCUS LINE + CLEAN 2-LINE FOOTER + BIGGER DEN ABOVE FOLD === */
+/* Prevent clipped :focus-visible outline from appearing as a stray mint line under the dashed divider */
+.mcd-pw-bar:focus,
+.mcd-pw-bar:focus-visible {
+  outline: none !important;
+}
+.mcd-pw-bar:focus-visible .mcd-pw-cta {
+  box-shadow: 0 0 0 2px var(--mint), 2px 2px 0 var(--black);
+}
+
+/* Desktop keeps single-line footer; mobile breaks cleanly after ✦ so MON never orphans */
+.mcd-mob-br {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .mcd-mob-br {
+    display: block;
+  }
+  .mcd-pw-status {
+    line-height: 1.5;
+  }
+  /* Bigger DEN + extra hero breathing room so FULL ZINE stays cleanly below the fold on first load */
+  .den-line {
+    font-size: clamp(114px, 31vw, 134px) !important;
+    line-height: 0.92 !important;
+  }
+  #mcd-hero.mcd-hero {
+    padding-bottom: 48px !important;
+    margin-bottom: 32px !important;
+  }
+}
+
+/* === V287: SWAP FIRE IT UP IDLE/PLAYING COLORS + 16PX EXTRA HEADER-TO-HERO AIR === */
+/* Idle: solid brick-red with cream text/triangle + hard black shadow */
+#mcd-h-fire {
+  background: var(--brick) !important;
+  color: var(--cream) !important;
+  border-color: var(--black) !important;
+  box-shadow: 4px 4px 0 var(--black) !important;
+}
+#mcd-h-fire .mcd-play-symbol,
+#mcd-h-fire .mcd-fire-label {
+  color: var(--cream) !important;
+}
+#mcd-h-fire:hover {
+  box-shadow: 5px 5px 0 var(--black) !important;
+}
+#mcd-h-fire:active {
+  box-shadow: 0 0 0 var(--black) !important;
+}
+
+/* Playing: deep black pill with mint text + mint shadow */
+#mcd-h-fire.is-playing {
+  background: var(--ink) !important;
+  color: var(--mint) !important;
+  box-shadow: 3px 3px 0 var(--mint) !important;
+}
+#mcd-h-fire.is-playing .mcd-fire-label,
+#mcd-h-fire.is-playing .mcd-play-symbol {
+  color: var(--mint) !important;
+}
+#mcd-h-fire.is-playing:hover {
+  box-shadow: 4px 4px 0 var(--mint) !important;
+}
+
+/* +16px breathing room between the header bar and hero/poll below */
+#mcd-hero {
+  margin-top: 28px !important;
+}
+@media (max-width: 560px) {
+  #mcd-hero {
+    margin-top: 24px !important;
+  }
+}
+
+/* === V288: LIFT DEN RULES OFF BOTTOM EDGE + EXTRA AIR BETWEEN DEN & VOTE CARD === */
+@media (min-width: 1041px) {
+  #mcd-hero {
+    min-height: 420px !important;
+  }
+  .mcd-hero-mascot-wrap .mcd-tape--bottom {
+    bottom: 10px !important;
+  }
+}
+
+.mcd-hero-titles #vote.mcd-poll-wall {
+  margin-top: 22px !important;
 }
