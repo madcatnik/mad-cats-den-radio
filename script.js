@@ -701,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleBtn = document.getElementById('mcd-poll-toggle');
   if (!card || !grid || !statusEl) return;
 
-  const API_URL = '/api/poll';
+  const API_URL = '/.netlify/functions/poll';
   let pollState = {
     pollId: 'ape-tape-04',
     closed: false,
