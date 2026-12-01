@@ -1645,3 +1645,177 @@ a.mcd-mini--link:hover {
 .mcd-hero-titles #vote.mcd-poll-wall {
   margin-top: 22px !important;
 }
+
+/* === V290: MOBILE BIGGER FIRE IT UP + SOLID MINT VOTE NOW! ▼ + TALLER POLL BAR === */
+
+/* 1. Mobile-only: bigger, chunkier ▶ FIRE IT UP button */
+@media (max-width: 760px) {
+  #mcd-h-fire {
+    min-height: 50px !important;
+    padding: 12px 18px !important;
+    font-size: 19px !important;
+    letter-spacing: 0.06em !important;
+    gap: 8px !important;
+  }
+  #mcd-h-fire .mcd-play-symbol {
+    font-size: 23px !important;
+    transform: translateY(0) !important;
+  }
+}
+
+/* 2. Slightly taller BOPPER'S CHOICE poll bar + solid mint VOTE NOW! ▼ button */
+#vote.mcd-poll-wall .mcd-pw-bar {
+  padding: 14px 18px !important;
+  min-height: 62px !important;
+}
+@media (max-width: 760px) {
+  #vote.mcd-poll-wall .mcd-pw-bar {
+    padding: 13px 14px !important;
+    min-height: 58px !important;
+  }
+}
+
+#vote.mcd-poll-wall .mcd-pw-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 8px 14px 7px !important;
+  font-size: 14px !important;
+  letter-spacing: 0.05em !important;
+  background: var(--mint, #9BDBC1) !important;
+  color: var(--black, #0B0B0B) !important;
+  border: 2px solid var(--black, #0B0B0B) !important;
+  border-radius: 3px !important;
+  box-shadow: 3px 3px 0 var(--black, #0B0B0B) !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+#vote.mcd-poll-wall .mcd-pw-cta::after {
+  content: "▼";
+  font-size: 10px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+#vote.mcd-poll-wall.is-open .mcd-pw-cta::after {
+  transform: rotate(180deg);
+}
+
+#vote.mcd-poll-wall .mcd-pw-bar:hover .mcd-pw-cta {
+  background: #B4E8D2 !important;
+  color: var(--black, #0B0B0B) !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 4px 4px 0 var(--black, #0B0B0B) !important;
+}
+
+@media (max-width: 760px) {
+  #vote.mcd-poll-wall .mcd-pw-cta {
+    padding: 7px 11px 6px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* === V291: MOBILE-ONLY TALLER BOPPER'S CHOICE CARD + FILL BLANK SPACE === */
+@media (max-width: 760px) {
+  #vote.mcd-poll-wall .mcd-pw-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 16px 16px 18px !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-bar-left {
+    justify-content: center !important;
+    gap: 12px !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-bar-45,
+  #vote.mcd-poll-wall .mcd-45-svg--bar {
+    width: 32px !important;
+    height: 32px !important;
+    flex: 0 0 32px !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-bar-titles {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-brand {
+    font-size: 20px !important;
+    line-height: 1.05 !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-kicker {
+    display: block !important;
+    font-size: 11px !important;
+    color: var(--mint, #9BDBC1) !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-bar-right {
+    width: 100% !important;
+    justify-content: stretch !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-cta {
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+    font-size: 15px !important;
+    letter-spacing: 0.07em !important;
+  }
+
+  #vote.mcd-poll-wall .mcd-pw-drawer-kicker {
+    display: none !important;
+  }
+
+  #mcd-hero.mcd-hero {
+    padding-bottom: 24px !important;
+    margin-bottom: 18px !important;
+  }
+}
+
+/* === V292: OCCASIONAL NEON FLICKER ON KICKER + MOBILE STICKY HEADER TOP MASK === */
+
+/* 1. Rare, subtle basement neon double-blip while playing */
+@keyframes mcdNeonBuzz {
+  0%, 92%, 94.5%, 96.5%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 4px rgba(155,219,193,0.9), 0 0 10px rgba(155,219,193,0.75), 0 0 18px rgba(155,219,193,0.45);
+  }
+  93% {
+    opacity: 0.42;
+    text-shadow: 0 0 2px rgba(155,219,193,0.35);
+  }
+  95.5% {
+    opacity: 0.58;
+    text-shadow: 0 0 3px rgba(155,219,193,0.45);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #mcd-hero.is-playing .mcd-hero-kicker {
+    animation:
+      mcdNeonStrike 0.65s steps(1, end) 1 both,
+      mcdNeonBuzz 10.5s linear 2.2s infinite;
+  }
+}
+
+/* 2. Mobile-only solid top mask so scrolled content never peeks above the floating header bar */
+@media (max-width: 760px) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    background: var(--black, #050505);
+    z-index: 999;
+    pointer-events: none;
+  }
+}
