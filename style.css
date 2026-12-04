@@ -1819,3 +1819,150 @@ a.mcd-mini--link:hover {
     pointer-events: none;
   }
 }
+
+/* === V293: EN | GR LANGUAGE TOGGLE + GREEK FONT PAIRINGS === */
+.mcd-lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  background: var(--black, #050505);
+  color: var(--cream, #F0F0DA);
+  border: 2px solid var(--black, #050505);
+  border-radius: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 2px 2px 0 var(--brick, #CC2D30);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.mcd-lang-toggle:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--brick, #CC2D30);
+}
+.mcd-lang-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--brick, #CC2D30);
+}
+.mcd-lang-toggle .mcd-lang-opt {
+  opacity: 0.65;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.mcd-lang-toggle .mcd-lang-opt.is-active {
+  opacity: 1;
+  color: var(--mint, #9BDBC1);
+}
+.mcd-lang-toggle .mcd-lang-sep {
+  opacity: 0.35;
+}
+
+#mcd-header-player.is-playing .mcd-lang-toggle {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .mcd-lang-toggle {
+    padding: 4px 8px;
+    font-size: 10.5px;
+    margin-left: auto;
+  }
+}
+
+/* Greek typography overrides (active only on Greek-translated body/button elements) */
+html[lang="el"] .mcd-pw-cta,
+html[lang="el"] .mcd-submit-btn {
+  font-family: 'Roboto Slab', 'Alfa Slab One', serif !important;
+  font-weight: 900 !important;
+}
+
+html[lang="el"] .mcd-poll-sub,
+html[lang="el"] .mcd-free-badge {
+  font-family: 'Roboto Condensed', 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+html[lang="el"] .mcd-pw-kicker,
+html[lang="el"] .mcd-pw-drawer-kicker,
+html[lang="el"] .mcd-pw-cutoff,
+html[lang="el"] .mcd-pw-drawer-cutoff,
+html[lang="el"] .mcd-pw-status,
+html[lang="el"] .mcd-card-text,
+html[lang="el"] .mcd-mini-desc,
+html[lang="el"] .mcd-support-text,
+html[lang="el"] .mcd-form-note,
+html[lang="el"] .mcd-qr-sub,
+html[lang="el"] .mcd-qr-micro,
+html[lang="el"] .mcd-kofi-sub,
+html[lang="el"] .mcd-gig-stub-line,
+html[lang="el"] .mcd-card-note,
+html[lang="el"] .mcd-loc-pill,
+html[lang="el"] .mcd-footer-line2-a {
+  font-family: 'Roboto Mono', 'IBM Plex Mono', monospace !important;
+}
+
+/* === V296: CAT MASCOT COMIC SPEECH BUBBLE (TEMPORARY TRANSLATION NOTICE) === */
+.mcd-cat-bubble {
+  position: absolute;
+  top: 26px;
+  left: -14px;
+  z-index: 30;
+  background: var(--cream, #F0F0DA);
+  color: var(--black, #050505);
+  border: 2.5px solid var(--black, #050505);
+  border-radius: 14px;
+  padding: 7px 11px;
+  font-family: 'Roboto Mono', 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--brick, #CC2D30);
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.84) translateY(6px) rotate(-3deg);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Comic speech tail pointing down-right toward the cat */
+.mcd-cat-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  right: 18px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 11px solid var(--black, #050505);
+}
+.mcd-cat-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7.5px;
+  right: 19.5px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 3px solid transparent;
+  border-top: 9px solid var(--cream, #F0F0DA);
+}
+
+.mcd-cat-bubble.is-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0) rotate(-3deg);
+}
+
+@media (max-width: 760px) {
+  .mcd-cat-bubble {
+    top: 14px;
+    left: 2px;
+    padding: 6px 9px;
+    font-size: 9.5px;
+  }
+}

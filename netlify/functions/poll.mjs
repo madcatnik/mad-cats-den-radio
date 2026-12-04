@@ -15,6 +15,7 @@ const POLL_CONFIG = {
 };
 
 const STORE_NAME = 'mcd-boppers-choice';
+const ADMIN_KEY = process.env.POLL_ADMIN_KEY || 'madcats26';
 
 const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
@@ -86,6 +87,32 @@ export default async (req) => {
   };
 
   if (req.method === 'GET') {
+    const reqUrl = new URL(req.url);
+    const key = reqUrl.searchParams.get('key');
+    if (key && key === ADMIN_KEY) {
+      const counts = data.counts || {};
+      const { total, pcts, winnerIds } = computePercentages(counts);
+      const closed = Date.now() >= Date.parse(POLL_CONFIG.cutoffIso);
+      const adminPayload = {
+        admin: true,
+        pollId: POLL_CONFIG.pollId,
+        cutoffLabel: POLL_CONFIG.cutoffLabel,
+        closed,
+        totalVotes: total,
+        uniqueVoters: Array.isArray(data.voters) ? data.voters.length : 0,
+        winnerIds: closed ? winnerIds : [],
+        breakdown: POLL_CONFIG.options.map((o, i) => ({
+          id: o.id,
+          label: o.label,
+          votes: Number(counts[o.id] || 0),
+          pct: pcts[i],
+        })),
+      };
+      return new Response(JSON.stringify(adminPayload, null, 2), {
+        status: 200,
+        headers: JSON_HEADERS,
+      });
+    }
     return new Response(JSON.stringify(buildPayload(data)), {
       status: 200,
       headers: JSON_HEADERS,

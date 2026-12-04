@@ -9,8 +9,8 @@ const CURRENT_GIG = {
   posterSrc: './gig-poster.webp',
   posterAlt: 'The 3 Haunted Chords - Fri 18.12.26',
   posterUrl: 'https://www.facebook.com/madcatsdenradio',
-  locationText: 'FRIDAY 18.12.26 📍 OINOXOOS BAR • AG. SOFIAS 7, NEA FILADELFIA • SHOW 22:30',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Oinoxoos+Bar+Agias+Sofias+7+Nea+Filadelfia',
+  locationText: 'FRIDAY 18.12.26 📍 OINOXOOS BAR • AGIAS TRIADOS 3, NEA FILADELFIA • SHOW 22:30',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Oinoxoos+Bar+Agias+Triados+3+Nea+Filadelfia',
   bandTitle: 'THE THREE HAUNTED CHORDS',
   bioParagraphs: [
     "3HC are a Greece-based rockabilly band delivering raw, energetic rock 'n' roll with a blend of blues, country and vintage influences.",
@@ -844,4 +844,179 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   loadPoll();
+})();
+
+/* === V297: BUILT-IN EN | GR LANGUAGE TOGGLE (HEADERS STAY ENGLISH, BODY SWAPS TO GREEK) === */
+(function () {
+  const STORAGE_KEY = 'mcd_lang';
+
+  // Edit any Greek line below — keep the quotes intact and save!
+  const GR_MAP = {
+    // Poll Subtitles & Cutoff
+    '.mcd-pw-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥΤΕΡΑΣ',
+    '.mcd-pw-drawer-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥΤΕΡΑΣ ✦',
+    '#mcd-poll-cutoff': 'ΛΗΞΗ: ΣΑΒ 18:00',
+    '#mcd-poll-cutoff-mob': 'ΛΗΞΗ: ΣΑΒ 18:00',
+    '.mcd-poll-opt[data-opt="gasoline-grease"] .mcd-poll-sub': 'ΩΜΟ 50S ROCKABILLY & R&R',
+    '.mcd-poll-opt[data-opt="drapes-creepers"] .mcd-poll-sub': 'TEDDY BOY ROCK & ROLL',
+    '.mcd-poll-opt[data-opt="salt-reverb"] .mcd-poll-sub': 'ΑΓΡΙΟ SURF & INSTRUMENTALS',
+    '.mcd-poll-opt[data-opt="quiffs-howls"] .mcd-poll-sub': 'NEO-ROCKABILLY • PSYCHOBILLY',
+
+    // Gig Card Details (Header stays English)
+    '#mcd-gig-badge': 'ΕΛΕΥΘΕΡΗ ΕΙΣΟΔΟΣ',
+    '#mcd-gig-loc': 'ΠΑΡΑΣΚΕΥΗ 18.12.26 📍 ΟΙΝΟΧΟΟΣ BAR • ΑΓΙΑΣ ΤΡΙΑΔΟΣ 3, ΝΕΑ ΦΙΛΑΔΕΛΦΕΙΑ • ΕΝΑΡΞΗ 22:30',
+    '.mcd-stamp-side--left': '— ΩΜΟ & ΔΥΝΑΤΟ —',
+    '.mcd-stamp-side--right': '— ΜΙΑ ΒΡΑΔΙΑ ΜΟΝΟ —',
+    '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> ΣΤΗΡΙΞΕ ΤΙΣ ΕΛΛΗΝΙΚΕΣ ROCKABILLY ΜΠΑΝΤΕΣ • ΚΡΑΤΑ ΤΗ ΣΚΗΝΗ ΖΩΝΤΑΝΗ! <span class="mcd-star-red">✦</span>',
+    '.mcd-card--gig .mcd-card-note': 'ΑΥΘΕΝΤΙΚΟ ROCK & ROLL • ΧΩΡΙΣ ΣΥΝΔΡΟΜΕΣ • ΜΟΝΟ ΗΧΟΣ ΚΑΣΕΤΑΣ',
+
+    // Zine Intro & 6 Grid Descriptions (Headers stay English)
+    '.mcd-zine-intro .mcd-card-text': 'Μεταμεσονύχτια ουρλιαχτά, αφίσες live, Teddy Boy gear & σημειώσεις υπογείου. Τα Ape Tapes παίζουν ήδη — το 24/7 stream & το πλήρες zine έρχονται Άνοιξη 2027.<span class="mcd-zine-skull"> 💀</span>',
+    '.mcd-grid-2 > :nth-child(1) .mcd-mini-desc': 'Σημειώσεις από το υπόγειο, αφιερώματα, συνεντεύξεις & χαμένες κασέτες',
+    '.mcd-grid-2 > :nth-child(2) .mcd-mini-desc': 'All-nighters, live μπάντες, πάρτι & φεστιβάλ σε όλη την Ελλάδα.',
+    '.mcd-grid-2 > :nth-child(3) .mcd-mini-desc': 'Παλιά άρθρα, live, mixtapes & εκπομπές — ψάξε στο αρχείο',
+    '.mcd-grid-2 > :nth-child(4) .mcd-mini-desc': 'Ραφτά, t-shirts, καπέλα & μελάνι — η καβάτζα των Mad Cats',
+    '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': '4 θέματα, λήξη το Σάββατο — ψήφισε τώρα',
+    '.mcd-grid-2 > :nth-child(6) .mcd-mini-desc': 'Αφιερώσεις, κουβέντα & ουρλιαχτά — το στέκι των αυθεντικών rock & roll animals',
+
+    // Support / Backroom Form Body (Headers stay English)
+    '.mcd-support-text': 'Το σήμα του υπογείου καίει γράσο, καπνό & μεταχειρισμένες κασέτες. Μπάντες, DJs, γραφιάδες & rockers — έχετε κομμάτι, live ή ιδέα; Στείλτε μήνυμα κάτω, μπείτε στην παρέα ή ρίξτε ένα κέρμα στο jukebox.',
+    '.mcd-submit-btn': 'ΦΥΓΑΜΕ 💀',
+    '.mcd-form-note': 'χωρίς spam, χωρίς λίστες, μόνο υπόγειο σήμα. διαβάζω κάθε μήνυμα.',
+
+    // QR Subtext, Ko-fi Subtext & Footer
+    '.mcd-qr-sub': 'ΣΚΑΝΑΡΕ ΓΙΑ ΝΑ ΠΙΑΣΕΙΣ ΤΟ ΥΠΟΓΕΙΟ ΣΗΜΑ',
+    '.mcd-qr-micro': 'ΧΩΡΙΣ APP · ΑΠΛΑ ΠΑΤΑ PLAY',
+    '.mcd-kofi-sub': 'ΣΤΗΡΙΞΕ ΤΟ MAD CATS DEN ΣΤΟ KO-FI',
+    '.mcd-footer-line2-a': 'ΧΑΜΗΛΟ ΤΑΒΑΝΙ • ΤΕΡΜΑ ΕΝΤΑΣΗ',
+  };
+
+  // Gig bio paragraphs in Greek (use <br><br> for line breaks)
+  const GR_BIO_HTML =
+    'Οι 3HC είναι μια ελληνική rockabilly μπάντα με ωμό, εκρηκτικό rock \'n\' roll που μπλέκει blues, country και vintage επιρροές.<br><br>' +
+    'Φτιαγμένοι το 2024 από έμπειρους μουσικούς της εγχώριας σκηνής, βγάζουν δυνατό live ήχο και αυθεντικό rockabilly νεύρο.<br><br>' +
+    'Οι πρόσφατες live studio ηχογραφήσεις τους αποτυπώνουν ακριβώς αυτό που είναι στη σκηνή — δεμένοι, δυναμικοί και γεμάτοι ενέργεια.';
+
+  // Form input placeholders in Greek
+  const GR_PLACEHOLDERS = {
+    'input[name="email"]': 'ΤΟ EMAIL ΣΟΥ — ΘΑ ΣΟΥ ΑΠΑΝΤΗΣΩ.',
+    'textarea[name="message"]': 'ΕΧΕΙΣ ΚΟΜΜΑΤΙ, LIVE Ή ΘΕΣ ΝΑ ΚΑΝΟΥΜΕ ΦΑΣΑΡΙΑ; ΓΡΑΨΤΟ ΕΔΩ...',
+  };
+
+  const EN_CACHE = {};
+  const EN_PH_CACHE = {};
+  let EN_BIO_CACHE = null;
+
+  function cacheEnglish() {
+    Object.keys(GR_MAP).forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el && !(sel in EN_CACHE)) {
+        EN_CACHE[sel] = el.innerHTML;
+      }
+    });
+    Object.keys(GR_PLACEHOLDERS).forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (el && !(sel in EN_PH_CACHE)) {
+        EN_PH_CACHE[sel] = el.getAttribute('placeholder') || '';
+      }
+    });
+    const bioEl = document.getElementById('mcd-gig-bio');
+    if (bioEl && EN_BIO_CACHE === null) {
+      EN_BIO_CACHE = bioEl.innerHTML;
+    }
+  }
+
+  function translateDynamicPollText(lang) {
+    const cta = document.getElementById('mcd-poll-cta');
+    if (cta) {
+      const t = cta.textContent.trim();
+      const mapToGr = { 'VOTE NOW!': 'ΨΗΦΙΣΕ!', 'CLOSE': 'ΚΛΕΙΣΕ', 'LOCKED IN': 'ΚΛΕΙΔΩΣΕ', 'RESULTS': 'ΑΠΟΤΕΛΕΣΜΑΤΑ' };
+      const mapToEn = { 'ΨΗΦΙΣΕ!': 'VOTE NOW!', 'ΚΛΕΙΣΕ': 'CLOSE', 'ΚΛΕΙΔΩΣΕ': 'LOCKED IN', 'ΑΠΟΤΕΛΕΣΜΑΤΑ': 'RESULTS' };
+      if (lang === 'el' && mapToGr[t]) cta.textContent = mapToGr[t];
+      if (lang === 'en' && mapToEn[t]) cta.textContent = mapToEn[t];
+    }
+    const status = document.getElementById('mcd-poll-status');
+    if (status) {
+      if (lang === 'el' && status.textContent.includes('TAP A 45')) {
+        status.innerHTML = 'ΠΑΤΑ ΕΝΑ 45ΑΡΙ ΓΙΑ ΨΗΦΟ ✦ <br class="mcd-mob-br">ΝΙΚΗΤΗΣ ΚΥΡΙΑΚΗ — ΠΑΙΖΕΙ ΔΕΥΤΕΡΑ';
+      } else if (lang === 'en' && status.textContent.includes('ΠΑΤΑ ΕΝΑ 45ΑΡΙ')) {
+        status.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+      }
+    }
+  }
+
+  function applyLang(lang) {
+    cacheEnglish();
+    const isGr = lang === 'el';
+    document.documentElement.setAttribute('lang', isGr ? 'el' : 'en');
+
+    Object.keys(GR_MAP).forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      el.innerHTML = isGr ? GR_MAP[sel] : (EN_CACHE[sel] ?? el.innerHTML);
+    });
+
+    Object.keys(GR_PLACEHOLDERS).forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      el.setAttribute('placeholder', isGr ? GR_PLACEHOLDERS[sel] : (EN_PH_CACHE[sel] ?? ''));
+    });
+
+    const bioEl = document.getElementById('mcd-gig-bio');
+    if (bioEl) {
+      bioEl.innerHTML = isGr ? GR_BIO_HTML : (EN_BIO_CACHE ?? bioEl.innerHTML);
+    }
+
+    translateDynamicPollText(lang);
+
+    const btn = document.getElementById('mcd-lang-toggle');
+    if (btn) {
+      btn.querySelectorAll('.mcd-lang-opt').forEach((opt) => {
+        opt.classList.toggle('is-active', opt.dataset.lang === lang);
+      });
+    }
+
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mcd-lang-toggle');
+    if (!btn) return;
+
+    let saved = 'en';
+    try {
+      const v = localStorage.getItem(STORAGE_KEY);
+      if (v === 'el' || v === 'en') saved = v;
+    } catch (_) {}
+
+    setTimeout(() => applyLang(saved), 0);
+
+    let bubbleTimer = null;
+    function setCatBubble(show) {
+      const bubble = document.getElementById('mcd-cat-bubble');
+      if (!bubble) return;
+      if (bubbleTimer) {
+        clearTimeout(bubbleTimer);
+        bubbleTimer = null;
+      }
+      if (show) {
+        bubble.classList.add('is-visible');
+        bubble.setAttribute('aria-hidden', 'false');
+        bubbleTimer = setTimeout(() => {
+          bubble.classList.remove('is-visible');
+          bubble.setAttribute('aria-hidden', 'true');
+        }, 11000);
+      } else {
+        bubble.classList.remove('is-visible');
+        bubble.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('lang') === 'el' ? 'el' : 'en';
+      const next = current === 'el' ? 'en' : 'el';
+      applyLang(next);
+      setCatBubble(next === 'el');
+    });
+  });
 })();

@@ -1,4 +1,4 @@
-<!-- MAD CATS DEN — v292 -->
+<!-- MAD CATS DEN — v297 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +8,10 @@
 <meta name="description" content="Rockabilly Radio + Zine — broadcasting from a basement. Real gone R&amp;R, low ceiling, high volume, no paywall, just tape hiss.">
 <meta name="theme-color" content="#10120F">
 
-<link rel="stylesheet" href="./style.css?v=v292">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Roboto+Mono:wght@600;700&family=Roboto+Slab:wght@800;900&display=swap">
+<link rel="stylesheet" href="./style.css?v=v297">
 
 <!-- V248 1200 CAP: capped at 1200, centred, black sides — header flush with hero & cards on widescreen. -->
 <style>
@@ -143,7 +146,7 @@
     "name": "Oinoxoos Bar",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Ag. Sofias 7",
+      "streetAddress": "Agias Triados 3",
       "addressLocality": "Nea Filadelfia",
       "addressRegion": "Attica",
       "addressCountry": "GR"
@@ -180,6 +183,7 @@
 
 <div id="mcd-header-player">
   <div class="mcd-stamp-logo"><span class="mcd-text">MCD</span><span class="mcd-star">✦</span><span class="mcd-sub">RADIO+ZINE EST.2026</span></div>
+  <button type="button" id="mcd-lang-toggle" class="mcd-lang-toggle" aria-label="Switch language between English and Greek" title="English / Ελληνικά"><span class="mcd-lang-opt" data-lang="en">EN</span><span class="mcd-lang-sep">/</span><span class="mcd-lang-opt" data-lang="el">GR</span></button>
   <div class="mcd-h-center"><span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.14em; font-weight:700; color:rgba(5,5,5,0.7);">✦</span><span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.14em; font-weight:700; color:#050505;">TAPES ROLLING • 24/7 STREAM + ZINE → 2027</span></div>
   <div class="mcd-h-right"><span class="mcd-live-dot"></span><span style="font-family:'IBM Plex Mono',monospace; font-size:13px; letter-spacing:0.12em; font-weight:700; color:#050505;" class="mcd-transmitting-txt">TRANSMITTING</span><button id="mcd-h-fire" aria-label="Play basement radio mix"><span class="mcd-play-symbol" aria-hidden="true">▶︎</span><span class="mcd-fire-label"> FIRE IT UP</span></button></div>
 </div>
@@ -190,6 +194,7 @@
     <div class="mcd-hero-glow mcd-hero-glow--mint"></div>
     <div class="mcd-hero-glow mcd-hero-glow--brick"></div>
     <div class="mcd-hero-cat"><img fetchpriority="high" src="./hero-cat-original.webp" loading="eager" alt="MAD CATS DEN cat" class="mcd-hero-cat-img"></div>
+    <div id="mcd-cat-bubble" class="mcd-cat-bubble" role="status" aria-live="polite" aria-hidden="true">✦ ΠΡΟΣΩΡΙΝΗ<br>ΜΕΤΑΦΡΑΣΗ</div>
     <div class="mcd-tape mcd-tape--top">REAL GONE ROCK &amp; ROLL</div>
     <div class="mcd-tape mcd-tape--bottom">DEN RULES: TEDDY BOY GEAR 24/7</div>
   </div>
@@ -295,7 +300,7 @@
             </a>
           </div>
           <div style="margin-top:16px; display:flex; justify-content:center;">
-            <a id="mcd-gig-loc" class="mcd-loc-pill" href="https://www.google.com/maps/search/?api=1&query=Oinoxoos+Bar+Agias+Sofias+7+Nea+Filadelfia" target="_blank" rel="noopener">FRIDAY 18.12.26 📍 OINOXOOS BAR • AG. SOFIAS 7, NEA FILADELFIA • SHOW 22:30</a>
+            <a id="mcd-gig-loc" class="mcd-loc-pill" href="https://www.google.com/maps/search/?api=1&query=Oinoxoos+Bar+Agias+Triados+3+Nea+Filadelfia" target="_blank" rel="noopener">FRIDAY 18.12.26 📍 OINOXOOS BAR • AGIAS TRIADOS 3, NEA FILADELFIA • SHOW 22:30</a>
           </div>
         </div>
         
@@ -433,7 +438,7 @@
 </div>
 
 <script src="https://widget.mixcloud.com/media/js/widgetApi.js"></script>
-<script src="./script.js?v=v289-poll" defer></script>
+<script src="./script.js?v=v297" defer></script>
 
 </body>
 </html>
