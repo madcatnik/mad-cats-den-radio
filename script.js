@@ -148,7 +148,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const TAPES = [
     {id:'ape-tape-1', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-1-' + '1950s-rockabilly-' + 'rock-n-roll' + '/', label:'APE TAPE 01 — 1950S ROCKABILLY ROCK N ROLL'},
     {id:'ape-tape-2', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-2-' + 'raw-rockabilly-' + 'teddy-boy-' + 'rock-n-roll-' + 'wild-surf' + '/', label:'APE TAPE 02 — RAW ROCKABILLY, TEDDY BOY ROCK N ROLL, WILD SURF'},
-    {id:'ape-tape-3', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-3-raw-rockabilly-teddy-boy-rnr-psychobilly/', label:'APE TAPE 03 — RAW ROCKABILLY, TEDDY BOY RNR, PSYCHOBILLY'}
+    {id:'ape-tape-3', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-3-raw-rockabilly-teddy-boy-rnr-psychobilly/', label:'APE TAPE 03 — RAW ROCKABILLY, TEDDY BOY RNR, PSYCHOBILLY'},
+    {id:'ape-tape-4', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-4-quiffs-howls/', label:'APE TAPE 04 — QUIFFS & HOWLS (NEO-ROCKABILLY & PSYCHOBILLY)'}
   ];
   const HELP_TEXT = 'NO SPONSORS • NO ALGORITHM • MADCATNIK DIGGIN IN CRATE ...';
   const RESUME_WINDOW = 30 * 60 * 1000;
@@ -703,7 +704,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const API_URL = '/.netlify/functions/poll';
   let pollState = {
-    pollId: 'ape-tape-04',
+    pollId: 'ape-tape-05',
     closed: false,
     options: [],
     winnerIds: [],
@@ -857,10 +858,10 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-pw-drawer-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥΤΕΡΑΣ ✦',
     '#mcd-poll-cutoff': 'ΛΗΞΗ: ΣΑΒ 18:00',
     '#mcd-poll-cutoff-mob': 'ΛΗΞΗ: ΣΑΒ 18:00',
-    '.mcd-poll-opt[data-opt="gasoline-grease"] .mcd-poll-sub': 'ΩΜΟ 50S ROCKABILLY & R&R',
-    '.mcd-poll-opt[data-opt="drapes-creepers"] .mcd-poll-sub': 'TEDDY BOY ROCK & ROLL',
-    '.mcd-poll-opt[data-opt="salt-reverb"] .mcd-poll-sub': 'ΑΓΡΙΟ SURF & INSTRUMENTALS',
-    '.mcd-poll-opt[data-opt="quiffs-howls"] .mcd-poll-sub': 'NEO-ROCKABILLY • PSYCHOBILLY',
+    '.mcd-poll-opt[data-opt="bad-santa"] .mcd-poll-sub': 'ΑΤΑΚΤΟ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΟ SWING, JIVE & ΩΜΟ R&R',
+    '.mcd-poll-opt[data-opt="heartbreak"] .mcd-poll-sub': 'DOO-WOP, BLUES ΤΟΥ ΔΡΟΜΟΥ & STROLLS',
+    '.mcd-poll-opt[data-opt="graveyards"] .mcd-poll-sub': 'ΣΚΟΤΕΙΝΑ, ΠΑΡΑΞΕΝΑ & ΜΕΤΑΜΕΣΟΝΥΧΤΙΑ STOMPERS',
+    '.mcd-poll-opt[data-opt="smoke-sweat"] .mcd-poll-sub': 'ΑΓΡΙΟ ΠΑΡΤΙ & ΚΟΜΜΑΤΙΑ ΓΙΑ ΤΗΝ ΠΙΣΤΑ',
 
     // Gig Card Details (Header stays English)
     '#mcd-gig-badge': 'ΕΛΕΥΘΕΡΗ ΕΙΣΟΔΟΣ',
