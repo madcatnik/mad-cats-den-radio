@@ -758,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderOptions(state, pickedId, reveal) {
     lastPickedId = pickedId || '';
-    const cutoffText = state.closed ? 'VOTING CLOSED' : (state.cutoffLabel || 'CUTOFF: SAT 18:00 EET');
+    const cutoffText = state.closed ? 'VOTING CLOSED' : (state.cutoffLabel || 'CUTOFF: SUN 18:00 EET');
     if (cutoffEl) cutoffEl.textContent = cutoffText;
     if (cutoffMobEl) cutoffMobEl.textContent = cutoffText;
     updateCta();
@@ -789,13 +789,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (state.closed) {
-      statusEl.innerHTML = 'WINNER LOCKED ✦ <br class="mcd-mob-br">APE TAPE DROPS MONDAY';
+      statusEl.innerHTML = 'WINNER LOCKED ✦ <br class="mcd-mob-br">APE TAPE DROPS THU 17/12';
     } else if (pickedId) {
-      statusEl.innerHTML = 'GOT IT, BOPPER ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+      statusEl.innerHTML = 'GOT IT, BOPPER ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
     } else if (reveal) {
-      statusEl.innerHTML = 'ALREADY VOTED FROM THIS CONNECTION ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+      statusEl.innerHTML = 'ALREADY VOTED FROM THIS CONNECTION ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
     } else {
-      statusEl.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+      statusEl.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
     }
   }
 
@@ -854,10 +854,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Edit any Greek line below — keep the quotes intact and save!
   const GR_MAP = {
     // Poll Subtitles & Cutoff
-    '.mcd-pw-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥΤΕΡΑΣ',
-    '.mcd-pw-drawer-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥΤΕΡΑΣ ✦',
-    '#mcd-poll-cutoff': 'ΛΗΞΗ: ΣΑΒ 18:00',
-    '#mcd-poll-cutoff-mob': 'ΛΗΞΗ: ΣΑΒ 18:00',
+    '.mcd-pw-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΠΕΜΠΤΗΣ',
+    '.mcd-pw-drawer-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΠΕΜΠΤΗΣ ✦',
+    '#mcd-poll-cutoff': 'ΛΗΞΗ: ΚΥΡ 18:00',
+    '#mcd-poll-cutoff-mob': 'ΛΗΞΗ: ΚΥΡ 18:00',
     '.mcd-poll-opt[data-opt="bad-santa"] .mcd-poll-sub': 'ΑΤΑΚΤΟ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΟ SWING, JIVE & ΩΜΟ R&R',
     '.mcd-poll-opt[data-opt="heartbreak"] .mcd-poll-sub': 'DOO-WOP, BLUES ΤΟΥ ΔΡΟΜΟΥ & STROLLS',
     '.mcd-poll-opt[data-opt="graveyards"] .mcd-poll-sub': 'ΣΚΟΤΕΙΝΑ, ΠΑΡΑΞΕΝΑ & ΜΕΤΑΜΕΣΟΝΥΧΤΙΑ STOMPERS',
@@ -877,7 +877,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-grid-2 > :nth-child(2) .mcd-mini-desc': 'All-nighters, live μπάντες, πάρτι & φεστιβάλ σε όλη την Ελλάδα.',
     '.mcd-grid-2 > :nth-child(3) .mcd-mini-desc': 'Παλιά άρθρα, live, mixtapes & εκπομπές — ψάξε στο αρχείο',
     '.mcd-grid-2 > :nth-child(4) .mcd-mini-desc': 'Ραφτά, t-shirts, καπέλα & μελάνι — η καβάτζα των Mad Cats',
-    '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': '4 θέματα, λήξη το Σάββατο — ψήφισε τώρα',
+    '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': '4 θέματα, λήξη την Κυριακή — ψήφισε τώρα',
     '.mcd-grid-2 > :nth-child(6) .mcd-mini-desc': 'Αφιερώσεις, κουβέντα & ουρλιαχτά — το στέκι των αυθεντικών rock & roll animals',
 
     // Support / Backroom Form Body (Headers stay English)
@@ -939,9 +939,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('mcd-poll-status');
     if (status) {
       if (lang === 'el' && status.textContent.includes('TAP A 45')) {
-        status.innerHTML = 'ΠΑΤΑ ΕΝΑ 45ΑΡΙ ΓΙΑ ΨΗΦΟ ✦ <br class="mcd-mob-br">ΝΙΚΗΤΗΣ ΚΥΡΙΑΚΗ — ΠΑΙΖΕΙ ΔΕΥΤΕΡΑ';
+        status.innerHTML = 'ΠΑΤΑ ΕΝΑ 45ΑΡΙ ΓΙΑ ΨΗΦΟ ✦ <br class="mcd-mob-br">ΝΙΚΗΤΗΣ ΔΕΥΤΕΡΑ — ΠΑΙΖΕΙ ΠΕΜ 17/12';
       } else if (lang === 'en' && status.textContent.includes('ΠΑΤΑ ΕΝΑ 45ΑΡΙ')) {
-        status.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED SUN — PLAYS MON';
+        status.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
       }
     }
   }

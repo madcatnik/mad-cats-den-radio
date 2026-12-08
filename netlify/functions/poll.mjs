@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 // === WEEKLY RESET CONFIG (Edit these 3 things every Sunday/Monday & push) ===
 const POLL_CONFIG = {
   pollId: 'ape-tape-05',
-  cutoffIso: '2026-12-12T18:00:00+02:00', // Saturday 18:00 Athens (EET)
-  cutoffLabel: 'CUTOFF: SAT 18:00 EET',
+  cutoffIso: '2026-12-13T18:00:00+02:00', // Sunday 18:00 Athens (EET)
+  cutoffLabel: 'CUTOFF: SUN 18:00 EET',
   options: [
     { id: 'bad-santa',   label: "Bad Santa's Jukebox" },
     { id: 'heartbreak',  label: 'Tears, Blues & Blades' },
