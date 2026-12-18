@@ -149,7 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
     {id:'ape-tape-1', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-1-' + '1950s-rockabilly-' + 'rock-n-roll' + '/', label:'APE TAPE 01 — 1950S ROCKABILLY ROCK N ROLL'},
     {id:'ape-tape-2', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-2-' + 'raw-rockabilly-' + 'teddy-boy-' + 'rock-n-roll-' + 'wild-surf' + '/', label:'APE TAPE 02 — RAW ROCKABILLY, TEDDY BOY ROCK N ROLL, WILD SURF'},
     {id:'ape-tape-3', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-3-raw-rockabilly-teddy-boy-rnr-psychobilly/', label:'APE TAPE 03 — RAW ROCKABILLY, TEDDY BOY RNR, PSYCHOBILLY'},
-    {id:'ape-tape-4', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-4-quiffs-howls/', label:'APE TAPE 04 — QUIFFS & HOWLS (NEO-ROCKABILLY & PSYCHOBILLY)'}
+    {id:'ape-tape-4', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-4-quiffs-howls/', label:'APE TAPE 04 — QUIFFS & HOWLS (NEO-ROCKABILLY & PSYCHOBILLY)'},
+    {id:'ape-tape-5', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-5-bad-santas-jukebox/', label:"APE TAPE 05 — BAD SANTA'S JUKEBOX"}
   ];
   const HELP_TEXT = 'NO SPONSORS • NO ALGORITHM • MADCATNIK DIGGIN IN CRATE ...';
   const RESUME_WINDOW = 30 * 60 * 1000;
@@ -704,7 +705,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const API_URL = '/.netlify/functions/poll';
   let pollState = {
-    pollId: 'ape-tape-05',
+    pollId: 'ape-tape-06',
     closed: false,
     options: [],
     winnerIds: [],
@@ -758,7 +759,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderOptions(state, pickedId, reveal) {
     lastPickedId = pickedId || '';
-    const cutoffText = state.closed ? 'VOTING CLOSED' : (state.cutoffLabel || 'CUTOFF: SUN 18:00 EET');
+    const cutoffText = state.closed ? 'VOTING CLOSED' : (state.cutoffLabel || 'CUTOFF: SUN 27/12 18:00 EET');
     if (cutoffEl) cutoffEl.textContent = cutoffText;
     if (cutoffMobEl) cutoffMobEl.textContent = cutoffText;
     updateCta();
@@ -789,13 +790,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (state.closed) {
-      statusEl.innerHTML = 'WINNER LOCKED ✦ <br class="mcd-mob-br">APE TAPE DROPS THU 17/12';
+      statusEl.innerHTML = 'WINNER LOCKED ✦ <br class="mcd-mob-br">APE TAPE DROPS MON 28/12';
     } else if (pickedId) {
-      statusEl.innerHTML = 'GOT IT, BOPPER ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
+      statusEl.innerHTML = 'GOT IT, BOPPER ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
     } else if (reveal) {
-      statusEl.innerHTML = 'ALREADY VOTED FROM THIS CONNECTION ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
+      statusEl.innerHTML = 'ALREADY VOTED FROM THIS CONNECTION ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
     } else {
-      statusEl.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
+      statusEl.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
     }
   }
 
@@ -854,14 +855,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // Edit any Greek line below — keep the quotes intact and save!
   const GR_MAP = {
     // Poll Subtitles & Cutoff
-    '.mcd-pw-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΠΕΜΠΤΗΣ',
-    '.mcd-pw-drawer-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΠΕΜΠΤΗΣ ✦',
-    '#mcd-poll-cutoff': 'ΛΗΞΗ: ΚΥΡ 18:00',
-    '#mcd-poll-cutoff-mob': 'ΛΗΞΗ: ΚΥΡ 18:00',
-    '.mcd-poll-opt[data-opt="bad-santa"] .mcd-poll-sub': 'ΑΤΑΚΤΟ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΟ SWING, JIVE & ΩΜΟ R&R',
-    '.mcd-poll-opt[data-opt="heartbreak"] .mcd-poll-sub': 'DOO-WOP, BLUES ΤΟΥ ΔΡΟΜΟΥ & STROLLS',
-    '.mcd-poll-opt[data-opt="graveyards"] .mcd-poll-sub': 'ΣΚΟΤΕΙΝΑ, ΠΑΡΑΞΕΝΑ & ΜΕΤΑΜΕΣΟΝΥΧΤΙΑ STOMPERS',
-    '.mcd-poll-opt[data-opt="smoke-sweat"] .mcd-poll-sub': 'ΑΓΡΙΟ ΠΑΡΤΙ & ΚΟΜΜΑΤΙΑ ΓΙΑ ΤΗΝ ΠΙΣΤΑ',
+    '.mcd-pw-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥ 28/12',
+    '.mcd-pw-drawer-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥ 28/12 ✦',
+    '#mcd-poll-cutoff': 'ΛΗΞΗ: ΚΥΡ 27/12 18:00',
+    '#mcd-poll-cutoff-mob': 'ΛΗΞΗ: ΚΥΡ 27/12 18:00',
+    '.mcd-poll-opt[data-opt="last-call"] .mcd-poll-sub': 'ΦΙΝΑΛΕ 2026 • ΔΥΝΑΤΟ ROCKABILLY & R&R',
+    '.mcd-poll-opt[data-opt="chrome-asphalt"] .mcd-poll-sub': 'HOT ROD, ΚΟΝΤΡΕΣ & ΕΠΑΝΑΣΤΑΤΙΚΟ ROCKABILLY',
+    '.mcd-poll-opt[data-opt="tears-blues"] .mcd-poll-sub': 'DOO-WOP, BLUES ΤΟΥ ΔΡΟΜΟΥ & STROLLS',
+    '.mcd-poll-opt[data-opt="leather-slap"] .mcd-poll-sub': '80s NEO-ROCKABILLY & ΜΟΝΤΕΡΝΑ STOMPERS',
 
     // Gig Card Details (Header stays English)
     '#mcd-gig-badge': 'ΕΛΕΥΘΕΡΗ ΕΙΣΟΔΟΣ',
@@ -877,7 +878,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-grid-2 > :nth-child(2) .mcd-mini-desc': 'All-nighters, live μπάντες, πάρτι & φεστιβάλ σε όλη την Ελλάδα.',
     '.mcd-grid-2 > :nth-child(3) .mcd-mini-desc': 'Παλιά άρθρα, live, mixtapes & εκπομπές — ψάξε στο αρχείο',
     '.mcd-grid-2 > :nth-child(4) .mcd-mini-desc': 'Ραφτά, t-shirts, καπέλα & μελάνι — η καβάτζα των Mad Cats',
-    '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': '4 θέματα, λήξη την Κυριακή — ψήφισε τώρα',
+    '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': '4 θέματα, λήξη Κυρ 27/12 — ψήφισε τώρα',
     '.mcd-grid-2 > :nth-child(6) .mcd-mini-desc': 'Αφιερώσεις, κουβέντα & ουρλιαχτά — το στέκι των αυθεντικών rock & roll animals',
 
     // Support / Backroom Form Body (Headers stay English)
@@ -939,9 +940,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = document.getElementById('mcd-poll-status');
     if (status) {
       if (lang === 'el' && status.textContent.includes('TAP A 45')) {
-        status.innerHTML = 'ΠΑΤΑ ΕΝΑ 45ΑΡΙ ΓΙΑ ΨΗΦΟ ✦ <br class="mcd-mob-br">ΝΙΚΗΤΗΣ ΔΕΥΤΕΡΑ — ΠΑΙΖΕΙ ΠΕΜ 17/12';
+        status.innerHTML = 'ΠΑΤΑ ΕΝΑ 45ΑΡΙ ΓΙΑ ΨΗΦΟ ✦ <br class="mcd-mob-br">ΝΙΚΗΤΗΣ ΚΥΡ 27/12 — ΠΑΙΖΕΙ ΔΕΥ 28/12';
       } else if (lang === 'en' && status.textContent.includes('ΠΑΤΑ ΕΝΑ 45ΑΡΙ')) {
-        status.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER ANNOUNCED MON — PLAYS THU 17/12';
+        status.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
       }
     }
   }

@@ -3,14 +3,14 @@ import { createHash } from 'node:crypto';
 
 // === WEEKLY RESET CONFIG (Edit these 3 things every Sunday/Monday & push) ===
 const POLL_CONFIG = {
-  pollId: 'ape-tape-05',
-  cutoffIso: '2026-12-13T18:00:00+02:00', // Sunday 18:00 Athens (EET)
-  cutoffLabel: 'CUTOFF: SUN 18:00 EET',
+  pollId: 'ape-tape-06',
+  cutoffIso: '2026-12-27T18:00:00+02:00', // Sunday 27/12 18:00 Athens (EET)
+  cutoffLabel: 'CUTOFF: SUN 27/12 18:00 EET',
   options: [
-    { id: 'bad-santa',   label: "Bad Santa's Jukebox" },
-    { id: 'heartbreak',  label: 'Tears, Blues & Blades' },
-    { id: 'graveyards',  label: 'Graveyards & Neon' },
-    { id: 'smoke-sweat', label: 'Smoke, Sweat & 45s' },
+    { id: 'last-call',      label: 'Last Call at the Den' },
+    { id: 'chrome-asphalt', label: 'Chrome & Asphalt' },
+    { id: 'tears-blues',    label: 'Tears, Blues & Blades' },
+    { id: 'leather-slap',   label: 'Leather & Slap Bass' },
   ],
 };
 
