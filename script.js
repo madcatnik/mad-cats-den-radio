@@ -643,6 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const nTape = TAPES[idx];
     isAutoNexting = false;
     pendingPlay = false;
+    playEventFired = false;
     if (playFallbackTimer) { clearTimeout(playFallbackTimer); playFallbackTimer = null; }
     lastSwitchAt = Date.now();
     currentIdx = idx;
@@ -651,10 +652,11 @@ document.addEventListener('DOMContentLoaded', () => {
     lastKnownPos = 0; pendingSeek = 0; seekRetryCount = 0; tapeDuration = 0;
     try { localStorage.setItem('mcd_fresh_tape_pos', '0'); } catch(e){}
     try { localStorage.setItem('mcd_fresh_tape_id', currentTape.id); localStorage.setItem('mcd_fresh_paused_at', '0'); } catch(e){}
+    // Keep isPlaying false until Mixcloud actually fires play (mobile browsers block cross-origin iframe autoplay on first tap, so HIT PLAY stays visible)
+    isPlaying = false;
     openPlayer();
     loadedTapeId = nTape.id;
     if (widget && widgetReady && widget.load) {
-      isPlaying = true; setMarquee(); startPosTimer();
       const fallbackReload = () => {
         widget = null; widgetReady = false; isBinding = false;
         if (iframe) iframe.setAttribute('src', tapeSrc(currentTape, true));
@@ -667,7 +669,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return;
     }
-    isPlaying = true; setMarquee(); startPosTimer();
     widget = null; widgetReady = false; isBinding = false;
     if (iframe) iframe.setAttribute('src', tapeSrc(currentTape, true));
   }

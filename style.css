@@ -2890,3 +2890,49 @@ html[lang="el"] #mcd-crate-pill {
     font-size: 17.5px;
   }
 }
+
+/* === V312: INVERTED INK BLACK ACTIVE / SPINNING TAPE ROW === */
+.mcd-crate-item.is-spinning,
+.mcd-crate-item--latest.is-spinning {
+  background: var(--ink) !important;
+  border-color: var(--black) !important;
+  box-shadow: 5px 5px 0 var(--brick) !important;
+}
+
+.mcd-crate-item.is-spinning .mcd-crate-title {
+  color: var(--cream) !important;
+  text-shadow: 1.5px 1.5px 0 var(--black);
+}
+
+.mcd-crate-item.is-spinning .mcd-crate-sub {
+  color: rgba(240, 240, 218, 0.78) !important;
+}
+
+.mcd-crate-item.is-spinning .mcd-crate-date {
+  background: var(--cream) !important;
+  color: var(--black) !important;
+  border-color: var(--black) !important;
+  box-shadow: 2px 2px 0 var(--brick) !important;
+}
+
+.mcd-crate-item--latest.is-spinning .mcd-crate-date {
+  background: var(--brick) !important;
+  color: var(--cream) !important;
+  border-color: var(--black) !important;
+  box-shadow: 2px 2px 0 var(--black) !important;
+}
+
+.mcd-crate-item.is-spinning .mcd-crate-thumb {
+  border-color: var(--mint) !important;
+  box-shadow: 3px 3px 0 var(--black) !important;
+}
+
+.mcd-crate-item.is-spinning .mcd-vinyl-svg {
+  box-shadow: 0 0 0 2px var(--mint), 3px 3px 0 var(--black) !important;
+}
+
+.mcd-crate-item.is-spinning .mcd-vinyl-lbl {
+  background: var(--mint) !important;
+  color: var(--black) !important;
+  border: 1.5px solid var(--black) !important;
+}
