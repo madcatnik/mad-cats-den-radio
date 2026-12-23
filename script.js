@@ -146,11 +146,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const TAPES = [
-    {id:'ape-tape-1', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-1-' + '1950s-rockabilly-' + 'rock-n-roll' + '/', label:'APE TAPE 01 — 1950S ROCKABILLY ROCK N ROLL'},
-    {id:'ape-tape-2', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-2-' + 'raw-rockabilly-' + 'teddy-boy-' + 'rock-n-roll-' + 'wild-surf' + '/', label:'APE TAPE 02 — RAW ROCKABILLY, TEDDY BOY ROCK N ROLL, WILD SURF'},
-    {id:'ape-tape-3', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-3-raw-rockabilly-teddy-boy-rnr-psychobilly/', label:'APE TAPE 03 — RAW ROCKABILLY, TEDDY BOY RNR, PSYCHOBILLY'},
-    {id:'ape-tape-4', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-4-quiffs-howls/', label:'APE TAPE 04 — QUIFFS & HOWLS (NEO-ROCKABILLY & PSYCHOBILLY)'},
-    {id:'ape-tape-5', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-5-bad-santas-jukebox/', label:"APE TAPE 05 — BAD SANTA'S JUKEBOX"}
+    {id:'ape-tape-1', num:'01', date:'08.11.26', title:'1950s ROCKABILLY & R&R', sub:'RAW TRACKS • REAL ROOTS', cover:'./mix-1.webp', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-1-' + '1950s-rockabilly-' + 'rock-n-roll' + '/', label:'APE TAPE 01 — 1950S ROCKABILLY ROCK N ROLL'},
+    {id:'ape-tape-2', num:'02', date:'15.11.26', title:'RAW ROCKABILLY & WILD SURF', sub:'TEDDY BOY R&R & WILD SURF', cover:'./mix-2.webp', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-2-' + 'raw-rockabilly-' + 'teddy-boy-' + 'rock-n-roll-' + 'wild-surf' + '/', label:'APE TAPE 02 — RAW ROCKABILLY, TEDDY BOY ROCK N ROLL, WILD SURF'},
+    {id:'ape-tape-3', num:'03', date:'24.11.26', title:'TEDDY BOY R&R & PSYCHOBILLY', sub:'RAW ROCKABILLY & PSYCHOBILLY', cover:'./mix-3.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-3-raw-rockabilly-teddy-boy-rnr-psychobilly/', label:'APE TAPE 03 — RAW ROCKABILLY, TEDDY BOY RNR, PSYCHOBILLY'},
+    {id:'ape-tape-4', num:'04', date:'08.12.26', title:'QUIFFS & HOWLS', sub:'NEO-ROCKABILLY & PSYCHOBILLY', cover:'./mix-4.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-4-quiffs-howls/', label:'APE TAPE 04 — QUIFFS & HOWLS (NEO-ROCKABILLY & PSYCHOBILLY)'},
+    {id:'ape-tape-5', num:'05', date:'18.12.26', title:"BAD SANTA'S JUKEBOX", sub:'NAUGHTY XMAS SWING, JIVE & RAW R&R', cover:'./mix-5.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-5-bad-santas-jukebox/', label:"APE TAPE 05 — BAD SANTA'S JUKEBOX"}
   ];
   const HELP_TEXT = 'NO SPONSORS • NO ALGORITHM • MADCATNIK DIGGIN IN CRATE ...';
   const RESUME_WINDOW = 30 * 60 * 1000;
@@ -249,6 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (fireLabel) fireLabel.textContent = (isOpen || isPlaying) ? 'KEEP IT WILD 💀' : ' FIRE IT UP';
     if (heroSection) heroSection.classList.toggle('is-playing', isPlaying);
+    syncCrateActive();
   }
 
   function savePosition(pos, pausedAt){
@@ -688,6 +689,184 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', resetDragOnMobile);
   }
 
+  // === V301: APE TAPE CRATE + COVER LIGHTBOX ===
+  const crateList = document.getElementById('mcd-crate-list');
+  const cratePill = document.getElementById('mcd-crate-pill');
+  const lightbox = document.getElementById('mcd-lightbox');
+  const lbImg = document.getElementById('mcd-lb-img');
+  const lbTitle = document.getElementById('mcd-lb-title');
+  const lbSub = document.getElementById('mcd-lb-sub');
+  const lbPlay = document.getElementById('mcd-lb-play');
+  let activeLightboxTapeId = null;
+
+  function syncCrateActive() {
+    if (!crateList) return;
+    crateList.querySelectorAll('.mcd-crate-item').forEach((row) => {
+      const tid = row.getAttribute('data-tape-id');
+      const isCurrent = currentTape && tid === currentTape.id;
+      const isSpinning = isCurrent && isPlaying;
+      row.classList.toggle('is-current', !!isCurrent);
+      row.classList.toggle('is-spinning', !!isSpinning);
+      const lbl = row.querySelector('.mcd-vinyl-lbl');
+      if (lbl) {
+        lbl.textContent = isSpinning ? 'ON AIR' : 'SPIN';
+      }
+    });
+  }
+
+  function playTapeById(tapeId) {
+    const idx = TAPES.findIndex((t) => t.id === tapeId);
+    if (idx === -1) return;
+    const nTape = TAPES[idx];
+    isAutoNexting = false;
+    pendingPlay = false;
+    if (playFallbackTimer) { clearTimeout(playFallbackTimer); playFallbackTimer = null; }
+    lastSwitchAt = Date.now();
+    currentIdx = idx;
+    currentTape = nTape;
+    stopPosTimer();
+    lastKnownPos = 0; pendingSeek = 0; seekRetryCount = 0; tapeDuration = 0;
+    try { localStorage.setItem('mcd_fresh_tape_pos', '0'); } catch(e){}
+    try { localStorage.setItem('mcd_fresh_tape_id', currentTape.id); localStorage.setItem('mcd_fresh_paused_at', '0'); } catch(e){}
+    openPlayer();
+    loadedTapeId = nTape.id;
+    if (widget && widgetReady && widget.load) {
+      isPlaying = true; setMarquee(); startPosTimer();
+      const fallbackReload = () => {
+        widget = null; widgetReady = false; isBinding = false;
+        if (iframe) iframe.setAttribute('src', tapeSrc(currentTape, true));
+      };
+      try {
+        const r = widget.load(nTape.feed, true);
+        if (r && r.then) r.then(()=>{}).catch(fallbackReload);
+      } catch(e) {
+        fallbackReload();
+      }
+      return;
+    }
+    isPlaying = true; setMarquee(); startPosTimer();
+    widget = null; widgetReady = false; isBinding = false;
+    if (iframe) iframe.setAttribute('src', tapeSrc(currentTape, true));
+  }
+
+  function openLightbox(tape) {
+    if (!lightbox || !tape) return;
+    activeLightboxTapeId = tape.id;
+    if (lbImg) { lbImg.src = tape.cover; lbImg.alt = 'Mix #' + tape.num + ' — ' + tape.title; }
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('mcd-lb-open');
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('mcd-lb-open');
+    activeLightboxTapeId = null;
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target.hasAttribute('data-lb-close')) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
+    });
+  }
+  if (lbPlay) {
+    lbPlay.addEventListener('click', () => {
+      const idToPlay = activeLightboxTapeId;
+      closeLightbox();
+      if (idToPlay) playTapeById(idToPlay);
+    });
+  }
+
+  if (cratePill) {
+    cratePill.textContent = TAPES.length + ' TAPES • ' + (TAPES.length * 2) + ' HRS';
+  }
+  if (crateList) {
+    crateList.innerHTML = '';
+    const ordered = TAPES.slice().reverse(); // Newest mix at the top
+    ordered.forEach((tape, idx) => {
+      const isLatest = idx === 0;
+      const item = document.createElement('div');
+      item.className = 'mcd-crate-item' + (isLatest ? ' mcd-crate-item--latest' : '');
+      item.setAttribute('role', 'listitem');
+      item.setAttribute('data-tape-id', tape.id);
+
+      const thumbBtn = document.createElement('button');
+      thumbBtn.type = 'button';
+      thumbBtn.className = 'mcd-crate-thumb';
+      thumbBtn.setAttribute('aria-label', 'Zoom cover for Mix #' + tape.num + ' ' + tape.title);
+      thumbBtn.innerHTML = '<img src="' + tape.cover + '" alt="Mix #' + tape.num + ' cover" loading="' + (isLatest ? 'eager' : 'lazy') + '"><span class="mcd-crate-zoom" aria-hidden="true">⤢</span>';
+      thumbBtn.addEventListener('click', () => openLightbox(tape));
+
+      const info = document.createElement('div');
+      info.className = 'mcd-crate-info';
+      const metaRow = document.createElement('div');
+      metaRow.className = 'mcd-crate-meta';
+      if (isLatest) {
+        const badgeEl = document.createElement('span');
+        badgeEl.className = 'mcd-crate-latest-badge';
+        badgeEl.textContent = '✦ LATEST DROP';
+        metaRow.appendChild(badgeEl);
+      }
+      const dateEl = document.createElement('span');
+      dateEl.className = 'mcd-crate-date';
+      dateEl.textContent = tape.date || '';
+      metaRow.appendChild(dateEl);
+      info.appendChild(metaRow);
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'mcd-crate-title';
+      titleEl.textContent = tape.title;
+      const subEl = document.createElement('div');
+      subEl.className = 'mcd-crate-sub';
+      subEl.textContent = tape.sub;
+      info.appendChild(titleEl);
+      info.appendChild(subEl);
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'mcd-crate-play mcd-crate-vinyl';
+      playBtn.setAttribute('aria-label', 'Spin Mix #' + tape.num + ' ' + tape.title + ' in deck');
+      playBtn.innerHTML =
+        '<svg class="mcd-vinyl-svg" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">' +
+          '<circle cx="22" cy="22" r="20.5" fill="#11110f" stroke="#050505" stroke-width="2"/>' +
+          '<circle cx="22" cy="22" r="16.5" fill="none" stroke="rgba(240,240,218,0.22)" stroke-width="0.9"/>' +
+          '<circle cx="22" cy="22" r="13" fill="none" stroke="rgba(240,240,218,0.18)" stroke-width="0.9"/>' +
+          '<path d="M 10 14 A 14.5 14.5 0 0 1 18.5 7.8" fill="none" stroke="rgba(240,240,218,0.55)" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<circle class="mcd-vinyl-label" cx="22" cy="22" r="9.5" fill="#CC2D30" stroke="#050505" stroke-width="1.5"/>' +
+          '<polygon points="19.5,17.2 28.2,22 19.5,26.8" fill="#F0F0DA"/>' +
+        '</svg>' +
+        '<span class="mcd-vinyl-lbl">SPIN</span>';
+      playBtn.addEventListener('click', () => playTapeById(tape.id));
+
+      item.appendChild(thumbBtn);
+      item.appendChild(info);
+      item.appendChild(playBtn);
+      crateList.appendChild(item);
+    });
+  }
+
+  // === V305: MERCH "FIRST DIBS" CTA -> SCROLL & FOCUS BACKROOM FORM ===
+  const merchDibsBtn = document.getElementById('mcd-merch-dibs');
+  if (merchDibsBtn) {
+    merchDibsBtn.addEventListener('click', () => {
+      const form = document.querySelector('form[name="backroom-howls"]');
+      if (!form) return;
+      const emailInput = form.querySelector('input[name="email"]');
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.classList.remove('is-dibs-flash');
+      void form.offsetWidth;
+      form.classList.add('is-dibs-flash');
+      setTimeout(() => {
+        if (emailInput) emailInput.focus({ preventScroll: true });
+      }, 450);
+    });
+  }
+
   setMarquee();
 });
 
@@ -864,12 +1043,15 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-poll-opt[data-opt="tears-blues"] .mcd-poll-sub': 'DOO-WOP, BLUES ΤΟΥ ΔΡΟΜΟΥ & STROLLS',
     '.mcd-poll-opt[data-opt="leather-slap"] .mcd-poll-sub': '80s NEO-ROCKABILLY & ΜΟΝΤΕΡΝΑ STOMPERS',
 
-    // Gig Card Details (Header stays English)
-    '#mcd-gig-badge': 'ΕΛΕΥΘΕΡΗ ΕΙΣΟΔΟΣ',
-    '#mcd-gig-loc': 'ΠΑΡΑΣΚΕΥΗ 18.12.26 📍 ΟΙΝΟΧΟΟΣ BAR • ΑΓΙΑΣ ΤΡΙΑΔΟΣ 3, ΝΕΑ ΦΙΛΑΔΕΛΦΕΙΑ • ΕΝΑΡΞΗ 22:30',
-    '.mcd-stamp-side--left': '— ΩΜΟ & ΔΥΝΑΤΟ —',
-    '.mcd-stamp-side--right': '— ΜΙΑ ΒΡΑΔΙΑ ΜΟΝΟ —',
-    '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> ΣΤΗΡΙΞΕ ΤΙΣ ΕΛΛΗΝΙΚΕΣ ROCKABILLY ΜΠΑΝΤΕΣ • ΚΡΑΤΑ ΤΗ ΣΚΗΝΗ ΖΩΝΤΑΝΗ! <span class="mcd-star-red">✦</span>',
+    // Ape Tape Crate Details (Header stays English)
+    '#mcd-crate-prompt': 'ΠΑΤΑ ΤΟ ΕΞΩΦΥΛΛΟ ΓΙΑ ΖΟΥΜ • ΠΑΤΑ ΤΟ 45ΑΡΙ',
+    '.mcd-crate-latest-badge': '✦ ΝΕΑ ΚΑΣΕΤΑ',
+    '#mcd-lb-play': '▶︎ ΦΟΡΤΩΣΕ ΣΤΟ DECK',
+    '.mcd-merch-pill': 'ΠΡΩΤΗ ΚΥΚΛΟΦΟΡΙΑ • ΕΡΧΕΤΑΙ',
+    '.mcd-merch-copy': 'Δοκιμάζουμε την πρώτη παρτίδα — βαριά t-shirts, tote bags, κούπες & κεντητά ραφτά. Ανοίγουμε μόλις εγκρίνουμε τα δείγματα.',
+    '#mcd-merch-dibs': 'ΘΕΣ ΠΡΩΤΟΣ ΝΕΑ; ΣΤΕΙΛΕ ΜΗΝΥΜΑ →',
+    '.mcd-merch-foot': 'MCD ✦ EST. 2026 • ΑΘΗΝΑ — ΠΡΩΤΗ ΠΑΡΤΙΔΑ',
+    '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> 2ΩΡΕΣ ΥΠΟΓΕΙΕΣ ΚΑΣΕΤΕΣ • ΧΩΡΙΣ ΑΛΓΟΡΙΘΜΟΥΣ • ΜΟΝΟ ΒΙΝΥΛΙΟ <span class="mcd-star-red">✦</span>',
     '.mcd-card--gig .mcd-card-note': 'ΑΥΘΕΝΤΙΚΟ ROCK & ROLL • ΧΩΡΙΣ ΣΥΝΔΡΟΜΕΣ • ΜΟΝΟ ΗΧΟΣ ΚΑΣΕΤΑΣ',
 
     // Zine Intro & 6 Grid Descriptions (Headers stay English)

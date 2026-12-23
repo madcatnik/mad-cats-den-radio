@@ -1,4 +1,4 @@
-<!-- MAD CATS DEN — v300 -->
+<!-- MAD CATS DEN — v307 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;800&family=Roboto+Mono:wght@600;700&family=Roboto+Slab:wght@800;900&display=swap">
-<link rel="stylesheet" href="./style.css?v=v297">
+<link rel="stylesheet" href="./style.css?v=v307">
 
 <!-- V248 1200 CAP: capped at 1200, centred, black sides — header flush with hero & cards on widescreen. -->
 <style>
@@ -132,46 +132,6 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MusicEvent",
-  "name": "THE 3 HAUNTED CHORDS - Live at Oinoxoos Bar",
-  "startDate": "2026-12-18T22:30:00+02:00",
-  "endDate": "2026-12-19T01:30:00+02:00",
-  "eventStatus": "https://schema.org/EventScheduled",
-  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "location": {
-    "@type": "Place",
-    "name": "Oinoxoos Bar",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Agias Triados 3",
-      "addressLocality": "Nea Filadelfia",
-      "addressRegion": "Attica",
-      "addressCountry": "GR"
-    }
-  },
-  "image": ["https://madcatsdenradio.com/og-image-1200x630.jpg"],
-  "description": "Greek rockabilly all-nighter - The Three Haunted Chords live + DJ set by Politis N. Free entry. Trouble looks good in the moonlight.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "url": "https://madcatsdenradio.com/"
-  },
-  "performer": {
-    "@type": "MusicGroup",
-    "name": "The Three Haunted Chords"
-  },
-  "organizer": {
-    "@type": "Organization",
-    "name": "MAD CATS DEN",
-    "url": "https://madcatsdenradio.com/"
-  }
-}
-</script>
 
   <link rel="preload" href="./assets/fonts/AlfaSlabOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/BarlowCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -284,49 +244,38 @@
   
 
   <div class="mcd-two-col">
-    <!-- GIG CARD (Edit CURRENT_GIG at the top of script.js to swap shows in 10 seconds) -->
-    <div class="mcd-card mcd-card--gig" style="transform:rotate(-0.4deg);">
+    <!-- APE TAPE CRATE CARD (Auto-rendered from TAPES in script.js) -->
+    <div class="mcd-card mcd-card--gig mcd-card--crate" style="transform:rotate(-0.4deg);">
       <div class="mcd-card-head" style="background:#CC2D30; flex-direction:row; align-items:center; justify-content:space-between;">
-        <h2 id="mcd-gig-heading" style="color:#F0F0DA; font-size:28px;">NEXT ALL-NIGHTER ✦ LIVE</h2>
-        <div id="mcd-gig-date" class="mcd-card-pill mcd-date-pill">FRI 18.12.26 • 22:30</div>
+        <h2 id="mcd-crate-heading" style="color:#F0F0DA; font-size:28px;">THE APE TAPE CRATE ✦</h2>
+        <div id="mcd-crate-pill" class="mcd-card-pill mcd-date-pill">5 TAPES • 10 HRS</div>
       </div>
-      <div class="mcd-card-body" style="gap:0; padding:0; justify-content:flex-start;">
-        
-        <div style="padding:16px 12px 0 12px;">
-          <div class="mcd-poster-wrap">
-            <div id="mcd-gig-badge" class="mcd-free-badge">FREE ENTRY</div>
-            <a id="mcd-gig-poster-link" href="https://www.facebook.com/madcatsdenradio" target="_blank" rel="noopener" style="display:block; cursor:pointer; overflow:hidden; border-radius:8px;">
-              <img id="mcd-gig-poster-img" fetchpriority="high" src="./gig-poster.webp" alt="The 3 Haunted Chords - Fri 18.12.26" style="width:100%; height:auto; display:block; image-rendering:-webkit-optimize-contrast; image-rendering:crisp-edges; filter:contrast(1.08) saturate(1.05);">
-            </a>
-          </div>
-          <div style="margin-top:16px; display:flex; justify-content:center;">
-            <a id="mcd-gig-loc" class="mcd-loc-pill" href="https://www.google.com/maps/search/?api=1&query=Oinoxoos+Bar+Agias+Triados+3+Nea+Filadelfia" target="_blank" rel="noopener">FRIDAY 18.12.26 📍 OINOXOOS BAR • AGIAS TRIADOS 3, NEA FILADELFIA • SHOW 22:30</a>
-          </div>
+      <div class="mcd-card-body mcd-crate-body">
+        <div id="mcd-crate-prompt" class="mcd-crate-prompt">TAP COVER TO ZOOM • HIT 45 TO SPIN</div>
+        <div id="mcd-crate-list" class="mcd-crate-list" role="list" aria-label="The Ape Tape Series mixtapes">
+          <!-- Populated automatically from TAPES in script.js -->
         </div>
-        
-        <div style="padding:12px; display:flex; flex-direction:column; flex:1; justify-content:center;">
-          <div style="margin: 0; padding: 4px;">
-            <div class="mcd-torn" style="background:#9BDBC1; border-color:#050505; transform:rotate(-0.3deg); margin:0; border:3px solid #050505; box-shadow:4px 4px 0 #050505; padding: 16px 14px;">
-              <div id="mcd-gig-title" class="mcd-card-title" style="color:#050505; font-family:'Alfa Slab One',cursive; font-style:italic; font-size:17px; line-height:1.1;">THE THREE HAUNTED CHORDS</div>
-              <div id="mcd-gig-bio" class="mcd-card-text" data-nosnippet style="color:#050505; font-weight:600;">
-                3HC are a Greece-based rockabilly band delivering raw, energetic rock 'n' roll with a blend of blues, country and vintage influences.<br><br>
-                Formed in 2024, the band brings together experienced musicians from the local scene, creating a powerful live sound and an authentic rockabilly feel.<br><br>
-                Their recent live studio recordings capture the band exactly as they sound on stage — tight, dynamic and full of energy.
-              </div>
+        <div class="mcd-gig-stub mcd-crate-stub">
+          <div class="mcd-gig-stub-line"><span class="mcd-star-red">✦</span> 2-HOUR UNDERGROUND TAPES • NO ALGORITHM • JUST RAW VINYL <span class="mcd-star-red">✦</span></div>
+        </div>
+        <div class="mcd-merch-teaser" aria-label="The Den Gear coming soon">
+          <div class="mcd-merch-head">
+            <span class="mcd-merch-title">THE DEN GEAR ✦</span>
+            <span class="mcd-merch-pill">FIRST PRESS • COMING SOON</span>
+          </div>
+          <div class="mcd-merch-body">
+            <div class="mcd-merch-copy">Testing the first press — heavyweight tees, totes, mugs &amp; embroidered cat patches. Doors open once samples pass.</div>
+            <div class="mcd-merch-badges">
+              <span class="mcd-merch-badge">HEAVYWEIGHT TEES</span>
+              <span class="mcd-merch-badge mcd-merch-badge--mint">TOTE BAGS</span>
+              <span class="mcd-merch-badge">CERAMIC MUGS</span>
+              <span class="mcd-merch-badge mcd-merch-badge--red">EMBROIDERED PATCHES</span>
             </div>
+            <button type="button" id="mcd-merch-dibs" class="mcd-merch-cta">WANT FIRST DIBS? DROP A LINE →</button>
+            <div class="mcd-merch-foot">MCD ✦ EST. 2026 • ATHENS GR — FIRST PRESS</div>
           </div>
-
-          <div class="mcd-stamp-row">
-            <span class="mcd-stamp-side mcd-stamp-side--left" aria-hidden="true">— RAW &amp; LOUD —</span>
-            <div id="mcd-gig-stamp-wrap" class="mcd-3hc-stamp-wrap"><img id="mcd-gig-stamp-img" src="./3hc-stamp-cream.png" alt="THE THREE HAUNTED CHORDS — 3HC logo" class="mcd-3hc-stamp" loading="lazy"></div>
-            <span class="mcd-stamp-side mcd-stamp-side--right" aria-hidden="true">— ONE NIGHT ONLY —</span>
-          </div>
-          <div class="mcd-gig-stub">
-            <div class="mcd-gig-stub-line"><span class="mcd-star-red">✦</span> SUPPORT GREEK ROCKABILLY BANDS • KEEP THE SCENE ALIVE! <span class="mcd-star-red">✦</span></div>
-          </div>
-          <div class="mcd-card-note" style="text-align:center; font-weight:700; padding:12px 12px 4px 12px; font-size:9px; letter-spacing:0.08em; color:rgba(5,5,5,0.6); margin-top:auto;">REAL GONE ROCK &amp; ROLL • NO PAYWALL • JUST TAPE HISS</div>
         </div>
-        
+        <div class="mcd-card-note" style="text-align:center; font-weight:700; padding:8px 12px 4px 12px; font-size:9px; letter-spacing:0.08em; color:rgba(5,5,5,0.6); margin-top:auto;">REAL GONE ROCK &amp; ROLL • NO PAYWALL • JUST TAPE HISS</div>
       </div>
     </div>
 
@@ -414,6 +363,18 @@
 </main>
 <footer id="mcd-footer" class="mcd-footer--full"><div class="mcd-footer-line1">MCD ✦ ROCKABILLY RADIO+ZINE • ATHENS GR</div><div class="mcd-footer-line2"><span class="mcd-footer-line2-a">LOW CEILING • HIGH VOLUME</span><span class="mcd-footer-line2-sep"> • </span><span class="mcd-footer-line2-b">© 2026 MAD CATS DEN</span></div></footer>
 
+<!-- APE TAPE COVER LIGHTBOX -->
+<div id="mcd-lightbox" class="mcd-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mcd-lb-title">
+  <div class="mcd-lb-backdrop" data-lb-close></div>
+  <div class="mcd-lb-dialog">
+    <button type="button" id="mcd-lb-close" class="mcd-lb-close" aria-label="Close cover preview" data-lb-close>✕</button>
+    <div class="mcd-lb-img-wrap">
+      <img id="mcd-lb-img" src="" alt="" class="mcd-lb-img">
+    </div>
+    <button type="button" id="mcd-lb-play" class="mcd-lb-play">▶︎ LOAD IN DECK</button>
+  </div>
+</div>
+
 <!-- FLOATING PLAYER -->
 <div id="mcd-player">
   <div class="mcd-player-head">
@@ -438,7 +399,7 @@
 </div>
 
 <script src="https://widget.mixcloud.com/media/js/widgetApi.js"></script>
-<script src="./script.js?v=v300" defer></script>
+<script src="./script.js?v=v307" defer></script>
 
 </body>
 </html>

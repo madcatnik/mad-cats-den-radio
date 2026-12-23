@@ -1966,3 +1966,838 @@ html[lang="el"] .mcd-footer-line2-a {
     font-size: 9.5px;
   }
 }
+
+/* === V304: APE TAPE CRATE (FEATURED LATEST DROP) + LIGHTBOX + MERCH TEASER === */
+.mcd-card--crate .mcd-crate-body {
+  padding: 12px !important;
+  gap: 11px !important;
+  justify-content: flex-start !important;
+}
+
+.mcd-crate-prompt {
+  background: var(--ink);
+  color: var(--mint);
+  border: 2.5px solid var(--black);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--brick);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 8px 10px;
+  text-transform: uppercase;
+  transform: rotate(-0.3deg);
+}
+
+.mcd-crate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+}
+
+.mcd-crate-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: var(--cream);
+  border: 2.5px solid var(--black);
+  border-radius: 8px;
+  padding: 9px 11px;
+  box-shadow: 4px 4px 0 var(--black);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.mcd-crate-item:nth-child(odd) {
+  transform: rotate(-0.25deg);
+}
+.mcd-crate-item:nth-child(even) {
+  transform: rotate(0.25deg);
+}
+
+/* Featured Latest Drop (auto-applied to newest mix at top) */
+.mcd-crate-item--latest {
+  background: #F6F4E4;
+  border: 3px solid var(--black);
+  padding: 12px 14px;
+  gap: 15px;
+  box-shadow: 5px 5px 0 var(--brick);
+  transform: rotate(-0.35deg) !important;
+}
+
+.mcd-crate-item.is-spinning {
+  background: #E5F5ED;
+  box-shadow: 4px 4px 0 var(--brick);
+}
+.mcd-crate-item--latest.is-spinning {
+  box-shadow: 5px 5px 0 var(--brick);
+}
+
+.mcd-crate-latest-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  background: var(--mint);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 3px 8px;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  transform: rotate(-1deg);
+}
+
+.mcd-crate-thumb {
+  position: relative;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+  padding: 0;
+  border: 2.5px solid var(--black);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--black);
+  cursor: zoom-in;
+  box-shadow: 3px 3px 0 var(--black);
+  transition: transform 0.14s ease;
+}
+
+.mcd-crate-item--latest .mcd-crate-thumb {
+  flex: 0 0 144px;
+  width: 144px;
+  height: 144px;
+  border-width: 3px;
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.mcd-crate-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mcd-crate-zoom {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  background: rgba(5, 5, 5, 0.85);
+  color: var(--cream);
+  font-size: 12px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(240, 240, 218, 0.45);
+  pointer-events: none;
+}
+
+.mcd-crate-thumb:hover {
+  transform: scale(1.04);
+}
+
+.mcd-crate-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.mcd-crate-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.mcd-crate-item--latest .mcd-crate-title {
+  font-size: 24px;
+  line-height: 1.04;
+}
+
+.mcd-crate-num {
+  color: var(--brick);
+  margin-right: 2px;
+}
+
+.mcd-crate-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: rgba(5, 5, 5, 0.72);
+  text-transform: uppercase;
+}
+
+.mcd-crate-item--latest .mcd-crate-sub {
+  font-size: 11px;
+  color: rgba(5, 5, 5, 0.82);
+}
+
+.mcd-crate-play {
+  flex: 0 0 auto;
+  background: var(--brick);
+  color: var(--cream);
+  border: 2.5px solid var(--black);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
+  padding: 9px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 var(--black);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.mcd-crate-item--latest .mcd-crate-play {
+  font-size: 16px;
+  padding: 11px 15px;
+  box-shadow: 3.5px 3.5px 0 var(--black);
+}
+
+.mcd-crate-play:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.mcd-crate-play:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--black);
+}
+
+.mcd-crate-item.is-spinning .mcd-crate-play {
+  background: var(--ink);
+  color: var(--mint);
+  box-shadow: 3px 3px 0 var(--mint);
+  text-shadow: none;
+}
+
+.mcd-crate-stub {
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+
+/* THE DEN GEAR — Bigger Bottom Merch Teaser (V305: 2x2 Grid, First Dibs CTA, Rivets) */
+.mcd-merch-teaser {
+  position: relative;
+  margin-top: auto;
+  margin-bottom: 2px;
+  background: var(--ink);
+  color: var(--cream);
+  border: 3px solid var(--black);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--black);
+  overflow: hidden;
+  transform: rotate(0.35deg);
+}
+
+/* Corner rivets matching KEEP THE DEN HOWLIN */
+.mcd-merch-teaser::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    radial-gradient(circle at 12px 12px, #333 3px, #000 4px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 12px) 12px, #333 3px, #000 4px, transparent 4.5px),
+    radial-gradient(circle at 12px calc(100% - 12px), #333 3px, #000 4px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #333 3px, #000 4px, transparent 4.5px);
+}
+
+.mcd-merch-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: repeating-linear-gradient(-45deg, #CC2D30, #CC2D30 12px, #b32528 12px, #b32528 24px);
+  border-bottom: 3px solid var(--black);
+}
+
+.mcd-merch-title {
+  font-family: 'Alfa Slab One', cursive;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+  text-shadow: 2px 2px 0 var(--black);
+  line-height: 1.1;
+}
+
+.mcd-merch-pill {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  background: var(--mint);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  padding: 4px 9px;
+  box-shadow: 2px 2px 0 var(--black);
+  transform: rotate(-1deg);
+  white-space: nowrap;
+}
+
+.mcd-merch-body {
+  position: relative;
+  z-index: 2;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mcd-merch-copy {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: rgba(240, 240, 218, 0.94);
+  text-align: center;
+}
+
+.mcd-merch-badges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mcd-merch-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+  background: var(--cream);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mcd-merch-badge:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+.mcd-merch-badge:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.mcd-merch-badge--mint {
+  background: var(--mint);
+  color: var(--black);
+}
+
+.mcd-merch-badge--red {
+  background: var(--brick);
+  color: var(--cream);
+  text-shadow: 1px 1px 0 var(--black);
+}
+
+.mcd-merch-cta {
+  width: 100%;
+  background: var(--mint);
+  color: var(--black);
+  border: 2.5px solid var(--black);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.mcd-merch-cta:hover {
+  background: #B4E8D2;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+.mcd-merch-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--black);
+}
+
+.mcd-merch-foot {
+  padding: 8px 10px 2px;
+  border-top: 1.5px dashed rgba(155, 219, 193, 0.38);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--mint);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes mcdDibsFlash {
+  0%, 100% { box-shadow: 0 0 0 3px var(--mint), 5px 5px 0 var(--black); }
+  50% { box-shadow: 0 0 0 6px var(--brick), 0 0 22px rgba(155, 219, 193, 0.75), 5px 5px 0 var(--black); }
+}
+
+.mcd-backroom-form.is-dibs-flash {
+  animation: mcdDibsFlash 0.9s ease-in-out 2;
+}
+
+/* Cover Lightbox Modal */
+body.mcd-lb-open {
+  overflow: hidden;
+}
+
+.mcd-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+
+.mcd-lightbox.is-open {
+  display: flex;
+}
+
+.mcd-lb-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.88);
+  backdrop-filter: blur(4px);
+}
+
+.mcd-lb-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 420px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--black);
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 var(--brick);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mcd-lb-close {
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  border: 3px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.mcd-lb-close:hover {
+  background: var(--brick);
+}
+
+.mcd-lb-img-wrap {
+  width: 100%;
+  max-width: min(370px, 56vh);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: 3px solid var(--black);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--black);
+  box-shadow: 4px 4px 0 var(--black);
+  flex-shrink: 1;
+}
+
+.mcd-lb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mcd-lb-meta {
+  text-align: center;
+}
+
+.mcd-lb-title {
+  font-family: 'Alfa Slab One', cursive;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.15;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.mcd-lb-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(5, 5, 5, 0.72);
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+.mcd-lb-play {
+  width: 100%;
+  background: var(--brick);
+  color: var(--cream);
+  border: 3px solid var(--black);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--black);
+  font-family: 'Alfa Slab One', cursive;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding: 11px 16px;
+  cursor: pointer;
+  text-shadow: 1.5px 1.5px 0 var(--black);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.mcd-lb-play:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+.mcd-lb-play:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--black);
+}
+
+html[lang="el"] .mcd-crate-prompt,
+html[lang="el"] .mcd-merch-copy,
+html[lang="el"] .mcd-merch-foot {
+  font-family: 'Roboto Mono', 'IBM Plex Mono', monospace !important;
+}
+html[lang="el"] .mcd-merch-cta,
+html[lang="el"] .mcd-merch-pill,
+html[lang="el"] .mcd-crate-latest-badge {
+  font-family: 'Roboto Condensed', 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+}
+html[lang="el"] .mcd-lb-play {
+  font-family: 'Roboto Slab', 'Alfa Slab One', serif !important;
+  font-weight: 900 !important;
+}
+
+@media (max-width: 768px) {
+  .mcd-crate-prompt {
+    font-size: 10px;
+    padding: 7px 8px;
+  }
+  .mcd-crate-item {
+    gap: 10px;
+    padding: 8px;
+  }
+  .mcd-crate-item--latest {
+    gap: 12px;
+    padding: 10px;
+  }
+  .mcd-crate-thumb {
+    flex: 0 0 70px;
+    width: 70px;
+    height: 70px;
+  }
+  .mcd-crate-item--latest .mcd-crate-thumb {
+    flex: 0 0 94px;
+    width: 94px;
+    height: 94px;
+  }
+  .mcd-crate-title {
+    font-size: 16.5px;
+  }
+  .mcd-crate-item--latest .mcd-crate-title {
+    font-size: 19px;
+  }
+  .mcd-crate-sub {
+    font-size: 9.5px;
+  }
+  .mcd-crate-play {
+    font-size: 12.5px;
+    padding: 8px 10px;
+  }
+  .mcd-crate-item--latest .mcd-crate-play {
+    font-size: 13.5px;
+    padding: 9px 11px;
+  }
+  .mcd-merch-head {
+    justify-content: center;
+    text-align: center;
+  }
+  .mcd-merch-body {
+    padding: 14px 12px 12px;
+    gap: 12px;
+  }
+  .mcd-merch-copy {
+    font-size: 11px;
+  }
+  .mcd-merch-badge {
+    font-size: 11.5px;
+    padding: 5px 9px;
+  }
+  .mcd-lb-dialog {
+    max-width: 360px;
+    padding: 12px;
+  }
+  .mcd-lb-img-wrap {
+    max-width: min(320px, 50vh);
+  }
+  .mcd-lb-close {
+    top: -10px;
+    right: -10px;
+  }
+}
+
+/* === V306: UPLOAD DATES + 45 RPM VINYL SPIN BUTTON === */
+.mcd-crate-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 1px;
+}
+
+.mcd-crate-date {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: rgba(5, 5, 5, 0.08);
+  border: 1.5px solid rgba(5, 5, 5, 0.35);
+  border-radius: 4px;
+  padding: 2px 7px;
+  line-height: 1.1;
+}
+
+.mcd-crate-item--latest .mcd-crate-date {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--black);
+  font-size: 11px;
+}
+
+.mcd-crate-vinyl {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px !important;
+  text-shadow: none !important;
+  flex: 0 0 auto !important;
+}
+
+.mcd-crate-vinyl:hover,
+.mcd-crate-vinyl:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.mcd-vinyl-svg {
+  width: 46px;
+  height: 46px;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--black);
+  transition: transform 0.16s ease, filter 0.16s ease;
+  will-change: transform;
+}
+
+.mcd-crate-item--latest .mcd-vinyl-svg {
+  width: 54px;
+  height: 54px;
+}
+
+.mcd-crate-vinyl:hover .mcd-vinyl-svg {
+  transform: scale(1.07);
+  filter: drop-shadow(0 0 5px rgba(204, 45, 48, 0.55));
+}
+
+.mcd-crate-vinyl:active .mcd-vinyl-svg {
+  transform: scale(0.95);
+}
+
+.mcd-vinyl-label {
+  transition: fill 0.18s ease;
+}
+
+.mcd-vinyl-lbl {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--brick);
+  text-transform: uppercase;
+}
+
+.mcd-crate-item.is-spinning .mcd-vinyl-svg {
+  animation: mcd-spin-45 1.6s linear infinite;
+  box-shadow: 3px 3px 0 var(--mint);
+}
+
+.mcd-crate-item.is-spinning .mcd-vinyl-label {
+  fill: var(--mint);
+}
+
+.mcd-crate-item.is-spinning .mcd-vinyl-lbl {
+  color: var(--ink);
+  background: var(--mint);
+  border: 1.5px solid var(--black);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+@media (max-width: 768px) {
+  .mcd-vinyl-svg {
+    width: 40px;
+    height: 40px;
+  }
+  .mcd-crate-item--latest .mcd-vinyl-svg {
+    width: 46px;
+    height: 46px;
+  }
+  .mcd-vinyl-lbl {
+    font-size: 10px;
+  }
+}
+
+/* === V307: BIGGER 45 VINYLS + CLEAN ART-ONLY LIGHTBOX + THINNER SHADOW === */
+.mcd-vinyl-svg {
+  width: 56px !important;
+  height: 56px !important;
+}
+
+.mcd-crate-item--latest .mcd-vinyl-svg {
+  width: 66px !important;
+  height: 66px !important;
+}
+
+.mcd-vinyl-lbl {
+  font-size: 11.5px !important;
+}
+
+@media (max-width: 768px) {
+  .mcd-vinyl-svg {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .mcd-crate-item--latest .mcd-vinyl-svg {
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+.mcd-lb-dialog {
+  max-width: min(500px, 90vw) !important;
+  max-height: 92dvh !important;
+  box-shadow: 4px 4px 0 var(--brick) !important;
+  padding: 12px !important;
+  gap: 12px !important;
+}
+
+.mcd-lb-img-wrap {
+  width: 100% !important;
+  max-width: min(468px, 72dvh) !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 auto !important;
+  border: 3px solid var(--black) !important;
+  border-radius: 8px !important;
+  box-shadow: 3px 3px 0 var(--black) !important;
+}
+
+@media (max-width: 768px) {
+  .mcd-lb-dialog {
+    max-width: min(390px, 92vw) !important;
+    box-shadow: 3px 3px 0 var(--brick) !important;
+  }
+  .mcd-lb-img-wrap {
+    max-width: min(360px, 64dvh) !important;
+  }
+}
+
+/* === V308: STRICT VINYL LANE + PUNCHIER DATE STAMP + MOBILE ZOOM HINT === */
+.mcd-crate-vinyl {
+  flex: 0 0 84px !important;
+  width: 84px !important;
+  align-items: center !important;
+}
+
+.mcd-crate-date {
+  background: var(--cream);
+  border: 2px solid var(--black);
+  box-shadow: 2px 2px 0 var(--black);
+  color: var(--black);
+}
+
+.mcd-crate-item--latest .mcd-crate-date {
+  background: var(--ink);
+  color: var(--mint);
+  border-color: var(--black);
+}
+
+@media (max-width: 768px) {
+  .mcd-crate-vinyl {
+    flex: 0 0 72px !important;
+    width: 72px !important;
+  }
+  .mcd-crate-zoom {
+    right: 2px;
+    bottom: 2px;
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+}
