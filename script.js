@@ -1,79 +1,5 @@
-/* ============================================================================
-   CURRENT GIG CONFIG — Edit these fields to swap the left Gig Card in 10s.
-   Leave badge or stampSrc as "" to hide them automatically.
-   ============================================================================ */
-const CURRENT_GIG = {
-  heading: 'NEXT ALL-NIGHTER ✦ LIVE',
-  datePill: 'FRI 18.12.26 • 22:30',
-  badge: 'FREE ENTRY',
-  posterSrc: './gig-poster.webp',
-  posterAlt: 'The 3 Haunted Chords - Fri 18.12.26',
-  posterUrl: 'https://www.facebook.com/madcatsdenradio',
-  locationText: 'FRIDAY 18.12.26 📍 OINOXOOS BAR • AGIAS TRIADOS 3, NEA FILADELFIA • SHOW 22:30',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Oinoxoos+Bar+Agias+Triados+3+Nea+Filadelfia',
-  bandTitle: 'THE THREE HAUNTED CHORDS',
-  bioParagraphs: [
-    "3HC are a Greece-based rockabilly band delivering raw, energetic rock 'n' roll with a blend of blues, country and vintage influences.",
-    "Formed in 2024, the band brings together experienced musicians from the local scene, creating a powerful live sound and an authentic rockabilly feel.",
-    "Their recent live studio recordings capture the band exactly as they sound on stage — tight, dynamic and full of energy."
-  ],
-  stampSrc: './3hc-stamp-cream.png',
-  stampAlt: 'THE THREE HAUNTED CHORDS — 3HC logo'
-};
-
 /* V227 PLAY LOAD — clean rebuild, no hairline, no fake seek, Mixcloud bar is the only seek */
 document.addEventListener('DOMContentLoaded', () => {
-  // Render CURRENT_GIG config into the Gig Card
-  (function applyGigConfig(g) {
-    if (!g) return;
-    const setText = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.textContent = val; };
-    setText('mcd-gig-heading', g.heading);
-    setText('mcd-gig-date', g.datePill);
-    setText('mcd-gig-title', g.bandTitle);
-
-    const badgeEl = document.getElementById('mcd-gig-badge');
-    if (badgeEl) {
-      if (g.badge) { badgeEl.textContent = g.badge; badgeEl.style.display = ''; }
-      else { badgeEl.style.display = 'none'; }
-    }
-
-    const posterLink = document.getElementById('mcd-gig-poster-link');
-    if (posterLink && g.posterUrl) posterLink.href = g.posterUrl;
-
-    const posterImg = document.getElementById('mcd-gig-poster-img');
-    if (posterImg) {
-      if (g.posterSrc) posterImg.src = g.posterSrc;
-      if (g.posterAlt) posterImg.alt = g.posterAlt;
-    }
-
-    const locEl = document.getElementById('mcd-gig-loc');
-    if (locEl) {
-      if (g.locationText) locEl.textContent = g.locationText;
-      if (g.mapsUrl) locEl.href = g.mapsUrl;
-    }
-
-    const bioEl = document.getElementById('mcd-gig-bio');
-    if (bioEl && Array.isArray(g.bioParagraphs)) {
-      bioEl.innerHTML = '';
-      g.bioParagraphs.forEach((p, idx) => {
-        if (idx > 0) { bioEl.appendChild(document.createElement('br')); bioEl.appendChild(document.createElement('br')); }
-        bioEl.appendChild(document.createTextNode(p));
-      });
-    }
-
-    const stampWrap = document.getElementById('mcd-gig-stamp-wrap');
-    const stampImg = document.getElementById('mcd-gig-stamp-img');
-    if (stampWrap && stampImg) {
-      if (g.stampSrc) {
-        stampImg.src = g.stampSrc;
-        stampImg.alt = g.stampAlt || '';
-        stampWrap.style.display = '';
-      } else {
-        stampWrap.style.display = 'none';
-      }
-    }
-  })(CURRENT_GIG);
-
   // Contact form — kept from V201, untouched
   const contactForm = document.querySelector('form[name="backroom-howls"]');
   if (contactForm) {
@@ -691,11 +617,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // === V301: APE TAPE CRATE + COVER LIGHTBOX ===
   const crateList = document.getElementById('mcd-crate-list');
-  const cratePill = document.getElementById('mcd-crate-pill');
   const lightbox = document.getElementById('mcd-lightbox');
   const lbImg = document.getElementById('mcd-lb-img');
-  const lbTitle = document.getElementById('mcd-lb-title');
-  const lbSub = document.getElementById('mcd-lb-sub');
   const lbPlay = document.getElementById('mcd-lb-play');
   let activeLightboxTapeId = null;
 
@@ -782,9 +705,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (cratePill) {
-    cratePill.textContent = TAPES.length + ' TAPES • ' + (TAPES.length * 2) + ' HRS';
-  }
   if (crateList) {
     crateList.innerHTML = '';
     const ordered = TAPES.slice().reverse(); // Newest mix at the top
@@ -1051,7 +971,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-merch-copy': 'Δοκιμάζουμε την πρώτη παρτίδα — βαριά t-shirts, tote bags, κούπες & κεντητά ραφτά. Ανοίγουμε μόλις εγκρίνουμε τα δείγματα.',
     '#mcd-merch-dibs': 'ΘΕΣ ΠΡΩΤΟΣ ΝΕΑ; ΣΤΕΙΛΕ ΜΗΝΥΜΑ →',
     '.mcd-merch-foot': 'MCD ✦ EST. 2026 • ΑΘΗΝΑ — ΠΡΩΤΗ ΠΑΡΤΙΔΑ',
-    '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> 2ΩΡΕΣ ΥΠΟΓΕΙΕΣ ΚΑΣΕΤΕΣ • ΧΩΡΙΣ ΑΛΓΟΡΙΘΜΟΥΣ • ΜΟΝΟ ΒΙΝΥΛΙΟ <span class="mcd-star-red">✦</span>',
+    '#mcd-crate-pill': 'ΣΤΗΡΙΞΕ ΤΗΝ ΕΚΠΟΜΠΗ ↗',
+    '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> ΤΟ JINGLE ΧΡΗΣΙΜΟΠΟΙΕΙ ΤΟ "DIRTY DREAMS" ΤΩΝ THE THREE HAUNTED CHORDS — ΤΕΡΑΣΤΙΟ ΕΥΧΑΡΙΣΤΩ ΣΤΗΝ ΜΠΑΝΤΑ 💀 <span class="mcd-star-red">✦</span>',
     '.mcd-card--gig .mcd-card-note': 'ΑΥΘΕΝΤΙΚΟ ROCK & ROLL • ΧΩΡΙΣ ΣΥΝΔΡΟΜΕΣ • ΜΟΝΟ ΗΧΟΣ ΚΑΣΕΤΑΣ',
 
     // Zine Intro & 6 Grid Descriptions (Headers stay English)
@@ -1075,12 +996,6 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-footer-line2-a': 'ΧΑΜΗΛΟ ΤΑΒΑΝΙ • ΤΕΡΜΑ ΕΝΤΑΣΗ',
   };
 
-  // Gig bio paragraphs in Greek (use <br><br> for line breaks)
-  const GR_BIO_HTML =
-    'Οι 3HC είναι μια ελληνική rockabilly μπάντα με ωμό, εκρηκτικό rock \'n\' roll που μπλέκει blues, country και vintage επιρροές.<br><br>' +
-    'Φτιαγμένοι το 2024 από έμπειρους μουσικούς της εγχώριας σκηνής, βγάζουν δυνατό live ήχο και αυθεντικό rockabilly νεύρο.<br><br>' +
-    'Οι πρόσφατες live studio ηχογραφήσεις τους αποτυπώνουν ακριβώς αυτό που είναι στη σκηνή — δεμένοι, δυναμικοί και γεμάτοι ενέργεια.';
-
   // Form input placeholders in Greek
   const GR_PLACEHOLDERS = {
     'input[name="email"]': 'ΤΟ EMAIL ΣΟΥ — ΘΑ ΣΟΥ ΑΠΑΝΤΗΣΩ.',
@@ -1089,7 +1004,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const EN_CACHE = {};
   const EN_PH_CACHE = {};
-  let EN_BIO_CACHE = null;
 
   function cacheEnglish() {
     Object.keys(GR_MAP).forEach((sel) => {
@@ -1104,10 +1018,6 @@ document.addEventListener('DOMContentLoaded', () => {
         EN_PH_CACHE[sel] = el.getAttribute('placeholder') || '';
       }
     });
-    const bioEl = document.getElementById('mcd-gig-bio');
-    if (bioEl && EN_BIO_CACHE === null) {
-      EN_BIO_CACHE = bioEl.innerHTML;
-    }
   }
 
   function translateDynamicPollText(lang) {
@@ -1145,11 +1055,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!el) return;
       el.setAttribute('placeholder', isGr ? GR_PLACEHOLDERS[sel] : (EN_PH_CACHE[sel] ?? ''));
     });
-
-    const bioEl = document.getElementById('mcd-gig-bio');
-    if (bioEl) {
-      bioEl.innerHTML = isGr ? GR_BIO_HTML : (EN_BIO_CACHE ?? bioEl.innerHTML);
-    }
 
     translateDynamicPollText(lang);
 

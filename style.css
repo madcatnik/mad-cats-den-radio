@@ -269,8 +269,8 @@ body.mcd-player-open #mcd-footer { margin-bottom: 10px !important; }
 @media (max-width: 1023px) {
   #mcd-hero { flex-direction: column; height: auto; min-height: 400px; gap: 24px; padding: 16px 20px; }
   .mcd-two-col { display: flex !important; flex-direction: column !important; }
-  .mcd-card--zine { order: 1 !important; }
-  .mcd-card--gig { order: 2 !important; }
+  .mcd-card--gig { order: 1 !important; }
+  .mcd-card--zine { order: 2 !important; }
 }
 
 @media (max-width: 768px) {
@@ -364,8 +364,8 @@ body.mcd-player-open #mcd-footer { margin-bottom: 10px !important; }
 
 @media (max-width: 599px) {
   .mcd-two-col { display: flex !important; flex-direction: column !important; }
-  .mcd-card--zine { order: 1 !important; }
-  .mcd-card--gig { order: 2 !important; }
+  .mcd-card--gig { order: 1 !important; }
+  .mcd-card--zine { order: 2 !important; }
   #mcd-hero { flex-direction: column !important; height: auto !important; min-height: 400px !important; gap: 24px !important; padding: 16px 12px !important; }
   .mcd-live-dot { display: none !important; }
   #mcd-main { gap: 28px !important; padding: 10px 12px 12px !important; }
@@ -2799,5 +2799,94 @@ html[lang="el"] .mcd-lb-play {
     bottom: 2px;
     font-size: 10px;
     padding: 1px 4px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mcd-merch-badge {
+    white-space: normal;
+    line-height: 1.15;
+    padding: 5px 6px;
+  }
+}
+
+/* === V309: CLICKABLE KO-FI CRATE PILL + JINGLE CREDIT STUB === */
+.mcd-crate-kofi-pill {
+  text-decoration: none;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.mcd-crate-kofi-pill:hover {
+  background: #B4E8D2;
+  transform: rotate(-0.8deg) translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.mcd-crate-kofi-pill:active {
+  transform: rotate(-0.8deg) translate(1px, 1px);
+  box-shadow: 0 0 0 var(--black);
+}
+
+.mcd-crate-stub .mcd-gig-stub-line {
+  font-size: 13.5px;
+  line-height: 1.38;
+  letter-spacing: 0.06em;
+}
+
+html[lang="el"] #mcd-crate-pill {
+  font-family: 'Roboto Condensed', 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+}
+
+@media (max-width: 768px) {
+  .mcd-crate-stub .mcd-gig-stub-line {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+}
+
+/* === V310: NARROW-MOBILE (<=420px) CRATE BREATHING ROOM === */
+@media (max-width: 420px) {
+  .mcd-crate-item {
+    gap: 8px;
+    padding: 7px 8px;
+  }
+  .mcd-crate-item--latest {
+    gap: 9px;
+    padding: 9px;
+  }
+  .mcd-crate-thumb {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+  }
+  .mcd-crate-item--latest .mcd-crate-thumb {
+    flex: 0 0 80px;
+    width: 80px;
+    height: 80px;
+  }
+  .mcd-crate-vinyl {
+    flex: 0 0 56px !important;
+    width: 56px !important;
+  }
+  .mcd-crate-item--latest .mcd-crate-vinyl {
+    flex: 0 0 60px !important;
+    width: 60px !important;
+  }
+  .mcd-vinyl-svg {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .mcd-crate-item--latest .mcd-vinyl-svg {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  .mcd-crate-title {
+    font-size: 15.5px;
+  }
+  .mcd-crate-item--latest .mcd-crate-title {
+    font-size: 17.5px;
   }
 }
