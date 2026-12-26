@@ -2936,3 +2936,478 @@ html[lang="el"] #mcd-crate-pill {
   color: var(--black) !important;
   border: 1.5px solid var(--black) !important;
 }
+
+/* === V314: APE TAPE CRATE "SHOW ALL" TOGGLE === */
+.mcd-crate-list:not(.is-expanded) .mcd-crate-item.is-crate-extra:not(.is-current) {
+  display: none !important;
+}
+
+.mcd-crate-toggle {
+  display: block;
+  width: 100%;
+  margin: 10px 0 6px 0;
+  padding: 10px 14px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2.5px solid var(--black);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.mcd-crate-toggle:hover,
+.mcd-crate-toggle:focus-visible {
+  background: var(--mint);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+.mcd-crate-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+/* === V314: LIVE DEN GEAR 2x2 PRODUCT GRID === */
+.mcd-merch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 12px 0;
+}
+
+.mcd-merch-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 8px;
+  background: var(--cream);
+  color: var(--black);
+  border: 2.5px solid var(--black);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--black);
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mcd-merch-card--mint {
+  background: var(--mint);
+  color: var(--black);
+}
+
+.mcd-merch-card--red {
+  background: var(--brick);
+  color: var(--cream);
+}
+
+.mcd-merch-card:hover,
+.mcd-merch-card:focus-visible {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.mcd-merch-card-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.78;
+}
+
+.mcd-merch-card-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.mcd-merch-card-price {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 2px 7px;
+  background: var(--ink);
+  color: var(--cream);
+  border: 1.5px solid var(--black);
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mcd-merch-cta-link {
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* === V314: SCENE BANNER (non-clickable version of bottom banner) === */
+.mcd-scene-banner {
+  cursor: default !important;
+  pointer-events: none;
+}
+
+/* === V315: COMPACT HALF-HEIGHT OLDER MIX STRIPS (Latest Drop stays hero) === */
+.mcd-crate-item:not(.mcd-crate-item--latest) {
+  padding: 5px 8px !important;
+  gap: 8px !important;
+  min-height: 0 !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-thumb {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  border-width: 2px !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-zoom {
+  font-size: 9px !important;
+  padding: 1px 3px !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-info {
+  gap: 1px !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-meta {
+  gap: 4px !important;
+  margin-bottom: 0 !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-date {
+  font-size: 8.5px !important;
+  padding: 1px 4px !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-title {
+  font-size: 13.5px !important;
+  line-height: 1.08 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-sub {
+  font-size: 9.5px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-play {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-vinyl-svg {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* === V315: BIGGER, ROOMIER DEN GEAR 2x2 PRODUCT CARDS === */
+.mcd-merch-live .mcd-merch-grid {
+  gap: 10px;
+  margin: 12px 0 14px 0;
+}
+
+.mcd-merch-live .mcd-merch-card {
+  padding: 16px 10px;
+  min-height: 98px;
+  gap: 5px;
+}
+
+.mcd-merch-live .mcd-merch-card-tag {
+  font-size: 9.5px;
+}
+
+.mcd-merch-live .mcd-merch-card-name {
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+.mcd-merch-live .mcd-merch-card-price {
+  font-size: 11.5px;
+  padding: 3px 9px;
+}
+
+/* === V315: INTERACTIVE BOTTOM BAND CTA === */
+.mcd-band-cta {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.mcd-band-cta:hover,
+.mcd-band-cta:focus-visible {
+  transform: translate(-1px, -1px);
+}
+
+.mcd-band-cta:active {
+  transform: translate(2px, 2px);
+}
+
+/* === V316: DEN GEAR PRODUCT THUMBNAILS + CLOSE GAP ABOVE MERCH === */
+.mcd-merch-teaser.mcd-merch-live {
+  margin-top: 8px !important;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.mcd-merch-live .mcd-merch-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mcd-merch-live .mcd-merch-card {
+  padding: 8px 8px 10px 8px !important;
+  min-height: 0 !important;
+  gap: 6px !important;
+  justify-content: flex-start !important;
+}
+
+.mcd-merch-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  background: #0B0B0B;
+}
+
+.mcd-merch-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.2s ease;
+}
+
+.mcd-merch-card:hover .mcd-merch-thumb img,
+.mcd-merch-card:focus-visible .mcd-merch-thumb img {
+  transform: scale(1.04);
+}
+
+.mcd-merch-live .mcd-merch-card-name {
+  font-size: 13.5px !important;
+  line-height: 1.1 !important;
+  margin-top: 1px;
+}
+
+.mcd-merch-live .mcd-merch-card-price {
+  font-size: 11px !important;
+  padding: 2px 8px !important;
+  margin-top: auto;
+}
+
+/* === V317: LOCK RIGHT COLUMN HEIGHT & TIGHTEN MERCH THUMBS === */
+.mcd-card--zine {
+  align-self: start;
+}
+
+.mcd-merch-thumb {
+  aspect-ratio: 4 / 3;
+}
+
+/* === V329: CONSOLIDATED FINAL POLISH (DEN GEAR POSTER + CRATE + MICRO-TYPOGRAPHY) === */
+.mcd-merch-teaser.mcd-merch-poster-mode {
+  flex-grow: 0 !important;
+  margin-top: 4px !important;
+}
+
+.mcd-merch-poster-mode .mcd-merch-body--poster {
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+.mcd-merch-poster-mode .mcd-merch-banner-link {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden;
+  background: #0B0B0B;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.mcd-merch-poster-mode .mcd-merch-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.22s ease;
+}
+
+.mcd-merch-poster-mode .mcd-merch-banner-link:hover .mcd-merch-banner-img,
+.mcd-merch-poster-mode .mcd-merch-banner-link:focus-visible .mcd-merch-banner-img {
+  transform: scale(1.015);
+}
+
+.mcd-merch-pill--link {
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 13.5px !important;
+  padding: 5px 12px !important;
+  border-width: 2.5px !important;
+  letter-spacing: 0.11em !important;
+  box-shadow: 3px 3px 0 var(--black) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.mcd-merch-pill--link:hover,
+.mcd-merch-pill--link:focus-visible {
+  background: var(--cream);
+  transform: rotate(-1deg) translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--black) !important;
+}
+
+.mcd-merch-pill--link:active {
+  transform: rotate(-1deg) translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--black) !important;
+}
+
+/* Strictly Latest + 2 tapes when collapsed */
+.mcd-crate-list:not(.is-expanded) .mcd-crate-item.is-crate-extra {
+  display: none !important;
+}
+
+/* Crisp 45 RPM vinyl icon on compact crate rows */
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-crate-play {
+  height: auto !important;
+  min-height: 0 !important;
+  width: 64px !important;
+  flex: 0 0 64px !important;
+  padding: 2px 0 !important;
+  gap: 2px !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-vinyl-svg {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  flex-shrink: 0 !important;
+  aspect-ratio: 1 / 1;
+  box-shadow: 2.5px 2.5px 0 var(--black) !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest).is-spinning .mcd-vinyl-svg {
+  box-shadow: 0 0 0 2px var(--mint), 2.5px 2.5px 0 var(--black) !important;
+}
+
+.mcd-crate-item:not(.mcd-crate-item--latest) .mcd-vinyl-lbl {
+  font-size: 9.5px !important;
+  line-height: 1 !important;
+}
+
+/* Mint expandable crate toggle CTA */
+.mcd-crate-toggle {
+  background: var(--mint) !important;
+  color: var(--black) !important;
+  border: 2.5px solid var(--black) !important;
+  box-shadow: 4px 4px 0 var(--black) !important;
+  font-size: 14.5px !important;
+  letter-spacing: 0.11em !important;
+}
+
+.mcd-crate-toggle:hover,
+.mcd-crate-toggle:focus-visible {
+  background: var(--cream) !important;
+  color: var(--black) !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0 var(--black) !important;
+}
+
+.mcd-crate-toggle:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 2px 2px 0 var(--black) !important;
+}
+
+.mcd-crate-toggle[aria-expanded="true"] {
+  background: var(--cream) !important;
+}
+
+/* Micro-typography polish */
+.mcd-gig-stub-line {
+  font-size: 10.5px !important;
+}
+
+.mcd-card-note {
+  font-size: 8.5px !important;
+}
+
+@media (min-width: 900px) {
+  .mcd-card--crate .mcd-crate-body {
+    padding: 10px 12px 6px 12px !important;
+    gap: 6px !important;
+  }
+  .mcd-crate-list {
+    gap: 7px !important;
+  }
+  .mcd-crate-item--latest {
+    padding: 9px 12px !important;
+  }
+  .mcd-crate-toggle {
+    margin: 3px 0 2px 0 !important;
+    padding: 7px 14px !important;
+  }
+  .mcd-gig-stub.mcd-crate-stub {
+    padding: 7px 12px !important;
+    margin: 2px 4px !important;
+  }
+  .mcd-merch-teaser.mcd-merch-poster-mode {
+    margin-top: auto !important;
+  }
+  .mcd-merch-poster-mode .mcd-merch-head {
+    padding: 7px 14px !important;
+  }
+  .mcd-card--crate .mcd-card-note {
+    padding: 4px 12px 2px 12px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .mcd-band-cta {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .mcd-band-cta .mcd-trouble-mobile {
+    font-size: clamp(13.5px, 4.1vw, 17px) !important;
+    line-height: 1.2 !important;
+  }
+  .mcd-gig-stub-line {
+    font-size: 9.5px !important;
+  }
+  .mcd-card-note {
+    font-size: 9.5px !important;
+  }
+  .mcd-merch-pill--link {
+    font-size: 12.5px !important;
+    padding: 4px 10px !important;
+  }
+}

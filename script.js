@@ -767,7 +767,65 @@ document.addEventListener('DOMContentLoaded', () => {
       item.appendChild(thumbBtn);
       item.appendChild(info);
       item.appendChild(playBtn);
+      if (idx >= 3) {
+        item.classList.add('is-crate-extra');
+      }
       crateList.appendChild(item);
+    });
+
+    // V314: Show All / Show Less toggle (capped at 3 visible by default for immediate preview)
+    const CRATE_PREVIEW_LIMIT = 3;
+    if (ordered.length > CRATE_PREVIEW_LIMIT) {
+      let crateExpanded = false;
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.id = 'mcd-crate-toggle';
+      toggleBtn.className = 'mcd-crate-toggle';
+      toggleBtn.setAttribute('aria-expanded', 'false');
+
+      const updateCrateToggle = () => {
+        crateList.classList.toggle('is-expanded', crateExpanded);
+        toggleBtn.setAttribute('aria-expanded', crateExpanded ? 'true' : 'false');
+        const isGrNow = document.documentElement.classList.contains('mcd-gr') || document.body.classList.contains('mcd-gr');
+        const hiddenCount = ordered.length - CRATE_PREVIEW_LIMIT;
+        if (crateExpanded) {
+          toggleBtn.textContent = isGrNow ? '▲ ΚΛΕΙΣΕ ΤΟ CRATE ▲' : '▲ CLOSE THE CRATE ▲';
+        } else {
+          toggleBtn.textContent = isGrNow
+            ? '▼ ΣΚΑΨΕ ΠΙΟ ΒΑΘΙΑ ✦ ΟΛΟ ΤΟ CRATE ▼'
+            : '▼ DIG DEEPER ✦ FULL CRATE ▼';
+        }
+      };
+
+      toggleBtn.addEventListener('click', () => {
+        crateExpanded = !crateExpanded;
+        updateCrateToggle();
+      });
+
+      crateList.insertAdjacentElement('afterend', toggleBtn);
+      updateCrateToggle();
+      // Keep label synced when toggling EN / GR
+      const langToggleBtn = document.getElementById('mcd-lang-toggle');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => setTimeout(updateCrateToggle, 0));
+      }
+    }
+  }
+
+  // === V315: BOTTOM BAND CTA -> SCROLL & FOCUS BACKROOM FORM ===
+  const bandCtaBtn = document.getElementById('mcd-band-cta');
+  if (bandCtaBtn) {
+    bandCtaBtn.addEventListener('click', () => {
+      const form = document.querySelector('form[name="backroom-howls"]');
+      if (!form) return;
+      const emailInput = form.querySelector('input[name="email"]');
+      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      form.classList.remove('is-dibs-flash');
+      void form.offsetWidth;
+      form.classList.add('is-dibs-flash');
+      setTimeout(() => {
+        if (emailInput) emailInput.focus({ preventScroll: true });
+      }, 450);
     });
   }
 
@@ -965,13 +1023,9 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-poll-opt[data-opt="leather-slap"] .mcd-poll-sub': '80s NEO-ROCKABILLY & ΜΟΝΤΕΡΝΑ STOMPERS',
 
     // Ape Tape Crate Details (Header stays English)
-    '#mcd-crate-prompt': 'ΠΑΤΑ ΤΟ ΕΞΩΦΥΛΛΟ ΓΙΑ ΖΟΥΜ • ΠΑΤΑ ΤΟ 45ΑΡΙ',
     '.mcd-crate-latest-badge': '✦ ΝΕΑ ΚΑΣΕΤΑ',
     '#mcd-lb-play': '▶︎ ΦΟΡΤΩΣΕ ΣΤΟ DECK',
-    '.mcd-merch-pill': 'ΠΡΩΤΗ ΚΥΚΛΟΦΟΡΙΑ • ΕΡΧΕΤΑΙ',
-    '.mcd-merch-copy': 'Δοκιμάζουμε την πρώτη παρτίδα — βαριά t-shirts, tote bags, κούπες & κεντητά ραφτά. Ανοίγουμε μόλις εγκρίνουμε τα δείγματα.',
-    '#mcd-merch-dibs': 'ΘΕΣ ΠΡΩΤΟΣ ΝΕΑ; ΣΤΕΙΛΕ ΜΗΝΥΜΑ →',
-    '.mcd-merch-foot': 'MCD ✦ EST. 2026 • ΑΘΗΝΑ — ΠΡΩΤΗ ΠΑΡΤΙΔΑ',
+    '.mcd-merch-pill': 'ΑΓΟΡΑ ΣΤΟ KO-FI ↗',
     '#mcd-crate-pill': 'ΣΤΗΡΙΞΕ ΤΗΝ ΕΚΠΟΜΠΗ ↗',
     '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> ΤΟ JINGLE ΧΡΗΣΙΜΟΠΟΙΕΙ ΤΟ "DIRTY DREAMS" ΤΩΝ THE THREE HAUNTED CHORDS — ΤΕΡΑΣΤΙΟ ΕΥΧΑΡΙΣΤΩ ΣΤΗΝ ΜΠΑΝΤΑ 💀 <span class="mcd-star-red">✦</span>',
     '.mcd-card--gig .mcd-card-note': 'ΑΥΘΕΝΤΙΚΟ ROCK & ROLL • ΧΩΡΙΣ ΣΥΝΔΡΟΜΕΣ • ΜΟΝΟ ΗΧΟΣ ΚΑΣΕΤΑΣ',
@@ -993,7 +1047,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // QR Subtext, Ko-fi Subtext & Footer
     '.mcd-qr-sub': 'ΣΚΑΝΑΡΕ ΓΙΑ ΝΑ ΠΙΑΣΕΙΣ ΤΟ ΥΠΟΓΕΙΟ ΣΗΜΑ',
     '.mcd-qr-micro': 'ΧΩΡΙΣ APP · ΑΠΛΑ ΠΑΤΑ PLAY',
-    '.mcd-kofi-sub': 'ΣΤΗΡΙΞΕ ΤΟ MAD CATS DEN ΣΤΟ KO-FI',
+    '.mcd-kofi-sub': 'LIVES • DEMOS • ΒΙΝΥΛΙΑ — ΣΤΕΙΛΕ ΣΤΟ BACKROOM',
     '.mcd-footer-line2-a': 'ΧΑΜΗΛΟ ΤΑΒΑΝΙ • ΤΕΡΜΑ ΕΝΤΑΣΗ',
   };
 
