@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mixcloudWrap) {
     const fb = document.createElement('div');
     fb.className = 'mcd-blocked-fallback';
-    fb.innerHTML = '<a class="mcd-blocked-btn" href="https://www.mixcloud.com/madcatnik/" target="_blank" rel="noopener">SIGNAL BLOCKED — OPEN TAPE ON MIXCLOUD ↗</a>';
+    fb.innerHTML = '<a class="mcd-blocked-btn" href="https://www.mixcloud.com/madcatnik/" target="_blank" rel="noopener">SIGNAL BLOCKED — OPEN TAPE ON MIXCLOUD ↗\uFE0E</a>';
     mixcloudWrap.appendChild(fb);
     fallbackLink = fb.querySelector('.mcd-blocked-btn');
   }
@@ -1025,8 +1025,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ape Tape Crate Details (Header stays English)
     '.mcd-crate-latest-badge': '✦ ΝΕΑ ΚΑΣΕΤΑ',
     '#mcd-lb-play': '▶︎ ΦΟΡΤΩΣΕ ΣΤΟ DECK',
-    '.mcd-merch-pill': 'ΑΓΟΡΑ ΣΤΟ KO-FI ↗',
-    '#mcd-crate-pill': 'ΣΤΗΡΙΞΕ ΤΗΝ ΕΚΠΟΜΠΗ ↗',
+    '.mcd-merch-pill': 'ΑΓΟΡΑ ΣΤΟ KO-FI ↗\uFE0E',
+    '#mcd-crate-pill': 'ΣΤΗΡΙΞΕ ΤΗΝ ΕΚΠΟΜΠΗ ↗\uFE0E',
     '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> ΤΟ JINGLE ΧΡΗΣΙΜΟΠΟΙΕΙ ΤΟ "DIRTY DREAMS" ΤΩΝ THE THREE HAUNTED CHORDS — ΤΕΡΑΣΤΙΟ ΕΥΧΑΡΙΣΤΩ ΣΤΗΝ ΜΠΑΝΤΑ 💀 <span class="mcd-star-red">✦</span>',
     '.mcd-card--gig .mcd-card-note': 'ΑΥΘΕΝΤΙΚΟ ROCK & ROLL • ΧΩΡΙΣ ΣΥΝΔΡΟΜΕΣ • ΜΟΝΟ ΗΧΟΣ ΚΑΣΕΤΑΣ',
 
