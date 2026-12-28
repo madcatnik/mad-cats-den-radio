@@ -918,7 +918,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-stream-step-sub[data-step="3"]': 'Ανοίγουμε το διακόπτη — ασταμάτητο rock & roll',
     '#mcd-stream-kofi-btn': 'ΒΑΛΕ ΕΝΑ ΚΕΡΜΑ ΣΤΟ JUKEBOX ↗\uFE0E',
     '#mcd-stream-notify-btn': 'ΕΞΑΣΦΑΛΙΣΕ ΕΙΔΟΠΟΙΗΣΗ ↓\uFE0E',
-    '#mcd-poll-status': 'ΤΕΛΟΣ ΤΑ ΕΒΔΟΜΑΔΙΑΙΑ MIXTAPES ΠΡΟΣ ΤΟ ΠΑΡΟΝ ✦ <br class="mcd-mob-br">ΠΛΗΡΗΣ ΕΣΤΙΑΣΗ ΣΤΟ 24/7 STREAM',
+    '#mcd-poll-status': 'ΚΡΑΤΑΜΕ ΤΗΝ ΕΛΛΗΝΙΚΗ ROCKABILLY ΣΚΗΝΗ ΔΥΝΑΤΑ ✦ <br class="mcd-mob-br">ΜΠΕΣ ΣΤΟ BASEMENT CREW',
 
     // Ape Tape Crate Details (Header stays English)
     '.mcd-crate-latest-badge': '✦ ΝΕΑ ΚΑΣΕΤΑ',
