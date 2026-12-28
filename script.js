@@ -76,7 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
     {id:'ape-tape-2', num:'02', date:'15.11.26', title:'RAW ROCKABILLY & WILD SURF', sub:'TEDDY BOY R&R & WILD SURF', cover:'./mix-2.webp', feed:'/' + 'mad' + 'cat' + 'nik' + '/' + 'mad-cats-den-' + 'the-ape-tape-series-' + 'mix-2-' + 'raw-rockabilly-' + 'teddy-boy-' + 'rock-n-roll-' + 'wild-surf' + '/', label:'APE TAPE 02 — RAW ROCKABILLY, TEDDY BOY ROCK N ROLL, WILD SURF'},
     {id:'ape-tape-3', num:'03', date:'24.11.26', title:'TEDDY BOY R&R & PSYCHOBILLY', sub:'RAW ROCKABILLY & PSYCHOBILLY', cover:'./mix-3.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-3-raw-rockabilly-teddy-boy-rnr-psychobilly/', label:'APE TAPE 03 — RAW ROCKABILLY, TEDDY BOY RNR, PSYCHOBILLY'},
     {id:'ape-tape-4', num:'04', date:'08.12.26', title:'QUIFFS & HOWLS', sub:'NEO-ROCKABILLY & PSYCHOBILLY', cover:'./mix-4.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-4-quiffs-howls/', label:'APE TAPE 04 — QUIFFS & HOWLS (NEO-ROCKABILLY & PSYCHOBILLY)'},
-    {id:'ape-tape-5', num:'05', date:'18.12.26', title:"BAD SANTA'S JUKEBOX", sub:'NAUGHTY XMAS SWING, JIVE & RAW R&R', cover:'./mix-5.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-5-bad-santas-jukebox/', label:"APE TAPE 05 — BAD SANTA'S JUKEBOX"}
+    {id:'ape-tape-5', num:'05', date:'18.12.26', title:"BAD SANTA'S JUKEBOX", sub:'NAUGHTY XMAS SWING, JIVE & RAW R&R', cover:'./mix-5.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-mix-5-bad-santas-jukebox/', label:"APE TAPE 05 — BAD SANTA'S JUKEBOX"},
+    {id:'ape-tape-6', num:'06', date:'28.12.26', title:'LAST CALL AT THE DEN', sub:'2026 FINALE • ALL-KILLER ROCKABILLY & R&R', cover:'./mix-6.webp', feed:'/madcatnik/mad-cats-den-the-ape-tape-series-last-call-at-the-den-2026-finale-all-killer-rockabilly-rr/', label:'APE TAPE 06 — LAST CALL AT THE DEN (2026 FINALE)'}
   ];
   const HELP_TEXT = 'NO SPONSORS • NO ALGORITHM • MADCATNIK DIGGIN IN CRATE ...';
   const RESUME_WINDOW = 30 * 60 * 1000;
@@ -850,36 +851,25 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* === V284: BOPPER'S CHOICE WEEKLY POLL + STAMPED DRAWER === */
-(function initBoppersChoicePoll() {
+/* === V333: 24/7 STREAM STATUS TRANSMISSION LOG DRAWER === */
+(function initStreamStatusDrawer() {
   const card = document.getElementById('vote');
-  const grid = document.getElementById('mcd-poll-options');
-  const statusEl = document.getElementById('mcd-poll-status');
-  const cutoffEl = document.getElementById('mcd-poll-cutoff');
-  const cutoffMobEl = document.getElementById('mcd-poll-cutoff-mob');
-  const ctaEl = document.getElementById('mcd-poll-cta');
   const toggleBtn = document.getElementById('mcd-poll-toggle');
-  if (!card || !grid || !statusEl) return;
+  const ctaEl = document.getElementById('mcd-poll-cta');
+  const notifyBtn = document.getElementById('mcd-stream-notify-btn');
+  if (!card) return;
 
-  const API_URL = '/.netlify/functions/poll';
-  let pollState = {
-    pollId: 'ape-tape-06',
-    closed: false,
-    options: [],
-    winnerIds: [],
-  };
-  let lastPickedId = '';
+  function isGreek() {
+    return document.documentElement.getAttribute('lang') === 'el';
+  }
 
   function updateCta() {
     if (!ctaEl) return;
-    if (card.classList.contains('is-open')) {
-      ctaEl.textContent = 'CLOSE';
-    } else if (pollState.closed) {
-      ctaEl.textContent = 'RESULTS';
-    } else if (lastPickedId) {
-      ctaEl.textContent = 'LOCKED IN';
+    const open = card.classList.contains('is-open');
+    if (isGreek()) {
+      ctaEl.textContent = open ? 'ΚΛΕΙΣΕ' : 'ΚΑΤΑΣΤΑΣΗ';
     } else {
-      ctaEl.textContent = 'VOTE NOW!';
+      ctaEl.textContent = open ? 'CLOSE' : 'CHECK STATUS';
     }
   }
 
@@ -903,107 +893,15 @@ document.addEventListener('DOMContentLoaded', () => {
   checkHash();
   window.addEventListener('hashchange', checkHash);
 
-  function voteKey(id) {
-    return 'mcd_poll_vote_' + (id || 'default');
-  }
-
-  function getSavedVote(id) {
-    try { return localStorage.getItem(voteKey(id)) || ''; } catch (e) { return ''; }
-  }
-
-  function saveVote(id, optId) {
-    try { localStorage.setItem(voteKey(id), optId); } catch (e) {}
-  }
-
-  function renderOptions(state, pickedId, reveal) {
-    lastPickedId = pickedId || '';
-    const cutoffText = state.closed ? 'VOTING CLOSED' : (state.cutoffLabel || 'CUTOFF: SUN 27/12 18:00 EET');
-    if (cutoffEl) cutoffEl.textContent = cutoffText;
-    if (cutoffMobEl) cutoffMobEl.textContent = cutoffText;
-    updateCta();
-
-    card.classList.toggle('is-closed', !!state.closed);
-    grid.classList.toggle('is-revealed', !!reveal);
-
-    const pctMap = {};
-    (state.options || []).forEach((o) => { pctMap[o.id] = o.pct; });
-    const winners = new Set(state.winnerIds || []);
-
-    grid.querySelectorAll('.mcd-poll-opt').forEach((btn) => {
-      const optId = btn.getAttribute('data-opt');
-      const pct = typeof pctMap[optId] === 'number' ? pctMap[optId] : 0;
-      const bar = btn.querySelector('.mcd-poll-bar');
-      const pctEl = btn.querySelector('.mcd-poll-pct');
-
-      const isPicked = !!pickedId && pickedId === optId;
-      const isWinner = !!state.closed && winners.has(optId);
-
-      btn.disabled = !!(reveal || state.closed);
-      btn.classList.remove('is-voting');
-      btn.classList.toggle('is-picked', isPicked);
-      btn.classList.toggle('is-winner', isWinner);
-
-      if (bar) bar.style.width = reveal ? (pct + '%') : '0%';
-      if (pctEl) pctEl.textContent = reveal ? (pct + '%') : '';
-    });
-
-    if (state.closed) {
-      statusEl.innerHTML = 'WINNER LOCKED ✦ <br class="mcd-mob-br">APE TAPE DROPS MON 28/12';
-    } else if (pickedId) {
-      statusEl.innerHTML = 'GOT IT, BOPPER ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
-    } else if (reveal) {
-      statusEl.innerHTML = 'ALREADY VOTED FROM THIS CONNECTION ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
-    } else {
-      statusEl.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
-    }
-  }
-
-  async function loadPoll() {
-    try {
-      const res = await fetch(API_URL, { headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      pollState = data;
-      const saved = getSavedVote(data.pollId);
-      const reveal = !!(saved || data.closed);
-      renderOptions(data, saved, reveal);
-    } catch (e) {
-      const saved = getSavedVote(pollState.pollId);
-      if (saved) renderOptions(pollState, saved, true);
-    }
-  }
-
-  grid.addEventListener('click', async (ev) => {
-    const btn = ev.target.closest('.mcd-poll-opt');
-    if (!btn || btn.disabled || pollState.closed) return;
-    const optId = btn.getAttribute('data-opt');
-    if (!optId) return;
-
-    btn.classList.add('is-voting');
-    grid.querySelectorAll('.mcd-poll-opt').forEach((b) => { b.disabled = true; });
-    statusEl.textContent = 'LOCKING IN YOUR PICK...';
-
-    try {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ optionId: optId }),
-      });
-      const data = await res.json();
-      pollState = data;
-      if (!data.closed && !data.alreadyVoted) {
-        saveVote(data.pollId, optId);
+  if (notifyBtn) {
+    notifyBtn.addEventListener('click', () => {
+      const emailInput = document.querySelector('input[name="email"].mcd-label-tape') || document.querySelector('input[type="email"]');
+      if (emailInput) {
+        emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => emailInput.focus({ preventScroll: true }), 420);
       }
-      const picked = data.votedOption || getSavedVote(data.pollId);
-      renderOptions(data, picked, true);
-    } catch (e) {
-      btn.classList.remove('is-voting');
-      grid.querySelectorAll('.mcd-poll-opt').forEach((b) => { b.disabled = false; });
-      statusEl.textContent = 'SIGNAL HICCUP — TAP AGAIN TO VOTE.';
-    }
-  });
-
-  loadPoll();
+    });
+  }
 })();
 
 /* === V297: BUILT-IN EN | GR LANGUAGE TOGGLE (HEADERS STAY ENGLISH, BODY SWAPS TO GREEK) === */
@@ -1012,15 +910,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Edit any Greek line below — keep the quotes intact and save!
   const GR_MAP = {
-    // Poll Subtitles & Cutoff
-    '.mcd-pw-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥ 28/12',
-    '.mcd-pw-drawer-kicker': 'ΕΣΥ ΔΙΑΛΕΓΕΙΣ ΤΟ APE TAPE ΤΗΣ ΔΕΥ 28/12 ✦',
-    '#mcd-poll-cutoff': 'ΛΗΞΗ: ΚΥΡ 27/12 18:00',
-    '#mcd-poll-cutoff-mob': 'ΛΗΞΗ: ΚΥΡ 27/12 18:00',
-    '.mcd-poll-opt[data-opt="last-call"] .mcd-poll-sub': 'ΦΙΝΑΛΕ 2026 • ΔΥΝΑΤΟ ROCKABILLY & R&R',
-    '.mcd-poll-opt[data-opt="chrome-asphalt"] .mcd-poll-sub': 'HOT ROD, ΚΟΝΤΡΕΣ & ΕΠΑΝΑΣΤΑΤΙΚΟ ROCKABILLY',
-    '.mcd-poll-opt[data-opt="tears-blues"] .mcd-poll-sub': 'DOO-WOP, BLUES ΤΟΥ ΔΡΟΜΟΥ & STROLLS',
-    '.mcd-poll-opt[data-opt="leather-slap"] .mcd-poll-sub': '80s NEO-ROCKABILLY & ΜΟΝΤΕΡΝΑ STOMPERS',
+    // 24/7 Stream Status Drawer
+    '.mcd-pw-kicker': 'ΣΤΗΝΟΥΜΕ ΤΟ ΣΤΑΘΜΟ • ΖΕΣΤΑΙΝΟΥΜΕ ΤΙΣ ΛΑΜΠΕΣ',
+    '.mcd-pw-drawer-kicker': 'ΣΤΗΝΟΥΜΕ ΤΟ ΣΤΑΘΜΟ • ΖΕΣΤΑΙΝΟΥΜΕ ΤΙΣ ΛΑΜΠΕΣ ✦',
+    '.mcd-stream-step-sub[data-step="1"]': '668 λεπτά Ape Tapes κλειδωμένα στο αρχείο',
+    '.mcd-stream-step-sub[data-step="2"]': 'Στήσιμο 24/7 stream, server & αδειοδότηση',
+    '.mcd-stream-step-sub[data-step="3"]': 'Ανοίγουμε το διακόπτη — ασταμάτητο rock & roll',
+    '#mcd-stream-kofi-btn': 'ΒΑΛΕ ΕΝΑ ΚΕΡΜΑ ΣΤΟ JUKEBOX ↗\uFE0E',
+    '#mcd-stream-notify-btn': 'ΕΞΑΣΦΑΛΙΣΕ ΕΙΔΟΠΟΙΗΣΗ ↓\uFE0E',
+    '#mcd-poll-status': 'ΤΕΛΟΣ ΤΑ ΕΒΔΟΜΑΔΙΑΙΑ MIXTAPES ΠΡΟΣ ΤΟ ΠΑΡΟΝ ✦ <br class="mcd-mob-br">ΠΛΗΡΗΣ ΕΣΤΙΑΣΗ ΣΤΟ 24/7 STREAM',
 
     // Ape Tape Crate Details (Header stays English)
     '.mcd-crate-latest-badge': '✦ ΝΕΑ ΚΑΣΕΤΑ',
@@ -1036,7 +934,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-grid-2 > :nth-child(2) .mcd-mini-desc': 'All-nighters, live μπάντες, πάρτι & φεστιβάλ σε όλη την Ελλάδα.',
     '.mcd-grid-2 > :nth-child(3) .mcd-mini-desc': 'Παλιά άρθρα, live, mixtapes & εκπομπές — ψάξε στο αρχείο',
     '.mcd-grid-2 > :nth-child(4) .mcd-mini-desc': 'Ραφτά, t-shirts, καπέλα & μελάνι — η καβάτζα των Mad Cats',
-    '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': '4 θέματα, λήξη Κυρ 27/12 — ψήφισε τώρα',
+    '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': 'Ζεσταίνουμε τις λάμπες — ασταμάτητη ροή σύντομα',
     '.mcd-grid-2 > :nth-child(6) .mcd-mini-desc': 'Αφιερώσεις, κουβέντα & ουρλιαχτά — το στέκι των αυθεντικών rock & roll animals',
 
     // Support / Backroom Form Body (Headers stay English)
@@ -1078,18 +976,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function translateDynamicPollText(lang) {
     const cta = document.getElementById('mcd-poll-cta');
     if (cta) {
-      const t = cta.textContent.trim();
-      const mapToGr = { 'VOTE NOW!': 'ΨΗΦΙΣΕ!', 'CLOSE': 'ΚΛΕΙΣΕ', 'LOCKED IN': 'ΚΛΕΙΔΩΣΕ', 'RESULTS': 'ΑΠΟΤΕΛΕΣΜΑΤΑ' };
-      const mapToEn = { 'ΨΗΦΙΣΕ!': 'VOTE NOW!', 'ΚΛΕΙΣΕ': 'CLOSE', 'ΚΛΕΙΔΩΣΕ': 'LOCKED IN', 'ΑΠΟΤΕΛΕΣΜΑΤΑ': 'RESULTS' };
-      if (lang === 'el' && mapToGr[t]) cta.textContent = mapToGr[t];
-      if (lang === 'en' && mapToEn[t]) cta.textContent = mapToEn[t];
-    }
-    const status = document.getElementById('mcd-poll-status');
-    if (status) {
-      if (lang === 'el' && status.textContent.includes('TAP A 45')) {
-        status.innerHTML = 'ΠΑΤΑ ΕΝΑ 45ΑΡΙ ΓΙΑ ΨΗΦΟ ✦ <br class="mcd-mob-br">ΝΙΚΗΤΗΣ ΚΥΡ 27/12 — ΠΑΙΖΕΙ ΔΕΥ 28/12';
-      } else if (lang === 'en' && status.textContent.includes('ΠΑΤΑ ΕΝΑ 45ΑΡΙ')) {
-        status.innerHTML = 'TAP A 45 TO PICK ✦ <br class="mcd-mob-br">WINNER LOCKED SUN 27/12 — PLAYS MON 28/12';
+      const card = document.getElementById('vote');
+      const open = card && card.classList.contains('is-open');
+      if (lang === 'el') {
+        cta.textContent = open ? 'ΚΛΕΙΣΕ' : 'ΚΑΤΑΣΤΑΣΗ';
+      } else {
+        cta.textContent = open ? 'CLOSE' : 'CHECK STATUS';
       }
     }
   }
