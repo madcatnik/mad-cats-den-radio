@@ -3612,3 +3612,196 @@ html[lang="el"] .mcd-stream-step-sub {
     padding: 8px 12px;
   }
 }
+
+
+/* === V337: 24/7 SCHEDULE & STATION SPECS BOX === */
+.mcd-schedule-box {
+  margin-top: 6px !important;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.mcd-sched-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px !important;
+  padding: 14px 14px 12px !important;
+}
+.mcd-sched-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.mcd-sched-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(240, 240, 218, 0.06);
+  border: 1.5px solid rgba(240, 240, 218, 0.22);
+  border-radius: 5px;
+  padding: 6px 8px;
+}
+.mcd-sched-time {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--mint);
+  background: #050505;
+  border: 1px solid rgba(155, 219, 193, 0.45);
+  border-radius: 3px;
+  padding: 2px 5px;
+  flex-shrink: 0;
+}
+.mcd-sched-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.05em;
+  color: var(--cream);
+  text-transform: uppercase;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mcd-specs-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.mcd-spec-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  background: var(--cream);
+  color: var(--black);
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  box-shadow: 2.5px 2.5px 0 var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.15;
+}
+.mcd-spec-tag--mint {
+  background: var(--mint);
+  color: var(--black);
+}
+.mcd-spec-tag--red {
+  background: var(--brick);
+  color: var(--cream);
+  text-shadow: 1px 1px 0 var(--black);
+}
+@media (max-width: 520px) {
+  .mcd-sched-grid,
+  .mcd-specs-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* === V338: 2-LINE SCHEDULE CARDS + TIGHT VERTICAL BALANCE === */
+.mcd-sched-body {
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 14px 14px 12px !important;
+}
+.mcd-sched-grid {
+  gap: 8px !important;
+}
+.mcd-sched-row {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  padding: 8px 9px !important;
+}
+.mcd-sched-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.mcd-sched-desc {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgba(240, 240, 218, 0.72);
+  letter-spacing: 0.02em;
+}
+.mcd-specs-strip {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+
+/* === V339: QR BOX IN SCHEDULE CARD + 5 MIXCLOUD CHART PILLS === */
+.mcd-schedule-box .mcd-qr-box {
+  margin: 4px auto 4px auto !important;
+}
+.mcd-charts-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+.mcd-charts-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+  text-align: center;
+  text-transform: uppercase;
+}
+.mcd-charts-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.mcd-charts-pills .mcd-spec-tag {
+  font-size: 11.5px;
+  padding: 5px 9px;
+}
+
+
+/* === V340: LOCK BOTH COLUMNS FLUSH AT BOTTOM === */
+.mcd-card--zine {
+  align-self: stretch !important;
+}
+
+
+/* === V341: MINT BADGE SYMMETRY FOR MIXCLOUD GLOBAL CHART PEAKS === */
+.mcd-charts-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  width: fit-content !important;
+  margin: 4px auto 6px auto !important;
+  padding: 3px 10px !important;
+  background: var(--mint) !important;
+  color: #050505 !important;
+  border: 2.5px solid #050505 !important;
+  box-shadow: 3px 3px 0 #050505 !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.14em !important;
+  transform: rotate(-2deg) !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 768px) {
+  .mcd-charts-label {
+    font-size: 12.5px !important;
+  }
+}

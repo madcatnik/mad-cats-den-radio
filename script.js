@@ -916,15 +916,13 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-stream-step-sub[data-step="1"]': '668 λεπτά Ape Tapes κλειδωμένα στο αρχείο',
     '.mcd-stream-step-sub[data-step="2"]': 'Στήσιμο 24/7 stream, server & αδειοδότηση',
     '.mcd-stream-step-sub[data-step="3"]': 'Ανοίγουμε το διακόπτη — ασταμάτητο rock & roll',
-    '#mcd-stream-kofi-btn': 'ΒΑΛΕ ΕΝΑ ΚΕΡΜΑ ΣΤΟ JUKEBOX ↗\uFE0E',
     '#mcd-stream-notify-btn': 'ΕΞΑΣΦΑΛΙΣΕ ΕΙΔΟΠΟΙΗΣΗ ↓\uFE0E',
     '#mcd-poll-status': 'ΚΡΑΤΑΜΕ ΤΗΝ ΕΛΛΗΝΙΚΗ ROCKABILLY ΣΚΗΝΗ ΔΥΝΑΤΑ ✦ <br class="mcd-mob-br">ΜΠΕΣ ΣΤΟ BASEMENT CREW',
 
     // Ape Tape Crate Details (Header stays English)
     '.mcd-crate-latest-badge': '✦ ΝΕΑ ΚΑΣΕΤΑ',
     '#mcd-lb-play': '▶︎ ΦΟΡΤΩΣΕ ΣΤΟ DECK',
-    '.mcd-merch-pill': 'ΑΓΟΡΑ ΣΤΟ KO-FI ↗\uFE0E',
-    '#mcd-crate-pill': 'ΣΤΗΡΙΞΕ ΤΗΝ ΕΚΠΟΜΠΗ ↗\uFE0E',
+    '#mcd-crate-pill': 'ΑΡΧΕΙΟ MIXCLOUD ↗\uFE0E',
     '.mcd-gig-stub-line': '<span class="mcd-star-red">✦</span> ΤΟ JINGLE ΧΡΗΣΙΜΟΠΟΙΕΙ ΤΟ "DIRTY DREAMS" ΤΩΝ THE THREE HAUNTED CHORDS — ΤΕΡΑΣΤΙΟ ΕΥΧΑΡΙΣΤΩ ΣΤΗΝ ΜΠΑΝΤΑ 💀 <span class="mcd-star-red">✦</span>',
     '.mcd-card--gig .mcd-card-note': 'ΑΥΘΕΝΤΙΚΟ ROCK & ROLL • ΧΩΡΙΣ ΣΥΝΔΡΟΜΕΣ • ΜΟΝΟ ΗΧΟΣ ΚΑΣΕΤΑΣ',
 
@@ -933,12 +931,12 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-grid-2 > :nth-child(1) .mcd-mini-desc': 'Σημειώσεις από το υπόγειο, αφιερώματα, συνεντεύξεις & χαμένες κασέτες',
     '.mcd-grid-2 > :nth-child(2) .mcd-mini-desc': 'All-nighters, live μπάντες, πάρτι & φεστιβάλ σε όλη την Ελλάδα.',
     '.mcd-grid-2 > :nth-child(3) .mcd-mini-desc': 'Παλιά άρθρα, live, mixtapes & εκπομπές — ψάξε στο αρχείο',
-    '.mcd-grid-2 > :nth-child(4) .mcd-mini-desc': 'Ραφτά, t-shirts, καπέλα & μελάνι — η καβάτζα των Mad Cats',
+    '.mcd-grid-2 > :nth-child(4) .mcd-mini-desc': 'Ελληνικές rockabilly παρέες, στέκια & χαμένες κασέτες των 80s & 90s',
     '.mcd-grid-2 > :nth-child(5) .mcd-mini-desc': 'Ζεσταίνουμε τις λάμπες — ασταμάτητη ροή σύντομα',
-    '.mcd-grid-2 > :nth-child(6) .mcd-mini-desc': 'Αφιερώσεις, κουβέντα & ουρλιαχτά — το στέκι των αυθεντικών rock & roll animals',
+    '.mcd-grid-2 > :nth-child(6) .mcd-mini-desc': 'Χαιρετισμοί & κουβέντα — το στέκι των αυθεντικών rock & roll animals',
 
     // Support / Backroom Form Body (Headers stay English)
-    '.mcd-support-text': 'Το σήμα του υπογείου καίει γράσο, καπνό & μεταχειρισμένες κασέτες. Μπάντες, DJs, γραφιάδες & rockers — έχετε κομμάτι, live ή ιδέα; Στείλτε μήνυμα κάτω, μπείτε στην παρέα ή ρίξτε ένα κέρμα στο jukebox.',
+    '.mcd-support-text': 'Το σήμα του υπογείου καίει γράσο, καπνό & μεταχειρισμένες κασέτες. Μπάντες, DJs, γραφιάδες & rockers — έχετε κομμάτι, live ή ιδέα; Στείλτε μήνυμα κάτω και μπείτε στην παρέα.',
     '.mcd-submit-btn': 'ΦΥΓΑΜΕ 💀',
     '.mcd-form-note': 'χωρίς spam, χωρίς λίστες, μόνο υπόγειο σήμα. διαβάζω κάθε μήνυμα.',
 
@@ -947,6 +945,8 @@ document.addEventListener('DOMContentLoaded', () => {
     '.mcd-qr-micro': 'ΧΩΡΙΣ APP · ΑΠΛΑ ΠΑΤΑ PLAY',
     '.mcd-kofi-sub': 'LIVES • DEMOS • ΒΙΝΥΛΙΑ — ΣΤΕΙΛΕ ΣΤΟ BACKROOM',
     '.mcd-footer-line2-a': 'ΧΑΜΗΛΟ ΤΑΒΑΝΙ • ΤΕΡΜΑ ΕΝΤΑΣΗ',
+    '.mcd-footer-noncomm': 'ΜΗ ΕΜΠΟΡΙΚΟ, ΧΩΡΙΣ ΔΙΑΦΗΜΙΣΕΙΣ HOBBY WEB RADIO & DIGITAL ZINE • ΜΗΔΕΝ ΔΙΑΦΗΜΙΣΕΙΣ, ΜΗΔΕΝ ΧΟΡΗΓΟΙ, ΜΗΔΕΝ ΕΣΟΔΑ',
+    '.mcd-sched-foot': 'ΜΗ ΕΜΠΟΡΙΚΟ HOBBY WEB RADIO • ΥΠΟΓΕΙΟ ΣΗΜΑ ΑΘΗΝΑΣ',
   };
 
   // Form input placeholders in Greek
